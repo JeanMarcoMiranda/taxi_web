@@ -1,0 +1,31 @@
+// src/core/websocket/socket.ts
+import type { Options } from 'react-use-websocket';
+import type { WebSocketEventType, WebSocketMessage } from './events';
+
+export const WS_URL = process.env.REACT_APP_WS_URL || 'wss://tu-backend.com/ws';
+
+// Opciones tipadas para WebSocket
+export const getWebSocketOptions = (token?: string): Options => ({
+  onOpen: () => console.log('WebSocket conectado'),
+  onClose: () => console.log('WebSocket desconectado'),
+  shouldReconnect: (closeEvent) => true,
+  reconnectAttempts: 10,
+  reconnectInterval: 3000,
+  queryParams: token ? { token } : {},
+  share: true, // Importante: permite compartir la conexión
+});
+
+// Función para formatear mensajes al servidor
+export function createSocketMessage<T>(type: WebSocketEventType, payload: T): string {
+  return JSON.stringify({ type, payload });
+}
+
+// Parser tipado para mensajes recibidos
+export function parseSocketMessage(message: MessageEvent): WebSocketMessage | null {
+  try {
+    return JSON.parse(message.data) as WebSocketMessage;
+  } catch (e) {
+    console.error('Error parsing WebSocket message:', e);
+    return null;
+  }
+}
