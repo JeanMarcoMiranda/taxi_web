@@ -2,7 +2,7 @@
 import type { Options } from 'react-use-websocket';
 import type { WebSocketEventType, WebSocketMessage } from './events';
 
-export const WS_URL = process.env.REACT_APP_WS_URL || 'wss://tu-backend.com/ws';
+export const WS_URL = import.meta.env.VITE_APP_WEBSOCKET_URL || 'wss://tu-backend.com/ws';
 
 // Opciones tipadas para WebSocket
 export const getWebSocketOptions = (token?: string): Options => ({

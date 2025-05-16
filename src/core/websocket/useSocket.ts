@@ -20,12 +20,7 @@ export const useSocket = (): UseSocketReturn => {
     setConnectionStatus,
     connectionStatus,
     connected
-  } = useSocketStore((state) => ({
-    setLastMessage: state.setLastMessage,
-    setConnectionStatus: state.setConnectionStatus,
-    connectionStatus: state.connectionStatus,
-    connected: state.connected
-  }));
+  } = useSocketStore();
 
   const { sendMessage, lastMessage, readyState } = useWebSocket(
     WS_URL,
