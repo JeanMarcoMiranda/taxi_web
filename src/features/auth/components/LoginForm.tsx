@@ -10,7 +10,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 
 // Tipos para los datos del formulario
 interface LoginFormData {
-  email: string;
+  username: string;
   password: string;
 }
 
@@ -24,14 +24,14 @@ export function LoginForm({ className, ...props }: LoginFormProps) {
     formState: { errors },
   } = useForm<LoginFormData>({
     defaultValues: {
-      email: '',
+      username: '',
       password: '',
     },
     mode: 'onSubmit',
   });
 
   const onSubmit = (data: LoginFormData) => {
-    login(data.email, data.password);
+    login(data.username, data.password);
   };
 
   return (
@@ -39,28 +39,32 @@ export function LoginForm({ className, ...props }: LoginFormProps) {
       <Card>
         <CardHeader>
           <CardTitle className="text-2xl">Login</CardTitle>
-          <CardDescription>Enter your email below to login to your account</CardDescription>
+          <CardDescription>Enter your username below to login to your account</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)}>
             <div className="flex flex-col gap-6">
               <div className="grid gap-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="username">Username</Label>
                 <Input
-                  id="email"
-                  type="email"
-                  placeholder="m@example.com"
-                  {...register('email', {
-                    required: 'Email is required',
+                  id="username"
+                  type="text"
+                  placeholder="Jhon Doe"
+                  {...register('username', {
+                    required: 'Username is required',
+                    minLength: {
+                      value: 3,
+                      message: 'Username must be at least 3 characters',
+                    },
                     pattern: {
-                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                      message: 'Please enter a valid email address',
+                      value: /^[a-zA-Z0-9_-]+$/,
+                      message: 'Username can only contain letters, numbers, underscores, or hyphens',
                     },
                   })}
                   disabled={isLoading}
                 />
-                {errors.email && (
-                  <p className="text-sm text-destructive">{errors.email.message}</p>
+                {errors.username && (
+                  <p className="text-sm text-destructive">{errors.username.message}</p>
                 )}
               </div>
               <div className="grid gap-2">

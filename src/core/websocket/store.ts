@@ -1,7 +1,6 @@
 // src/core/websocket/store.ts
 import { create } from 'zustand';
 import type { WebSocketMessage } from './events';
-import { parseSocketMessage } from './socket';
 
 export interface SocketState {
   connected: boolean;
@@ -11,7 +10,7 @@ export interface SocketState {
 
   // Acciones
   setConnectionStatus: (status: number) => void;
-  setLastMessage: (message: MessageEvent) => void;
+  setLastMessage: (message: WebSocketMessage) => void;
   clearHistory: () => void;
 }
 
@@ -26,15 +25,12 @@ export const useSocketStore = create<SocketState>((set) => ({
     connected: status === 1
   }),
 
-  setLastMessage: (message: MessageEvent) => {
-    const parsedMessage = parseSocketMessage(message);
-
-    if (parsedMessage) {
-      set((state) => ({
-        lastMessage: parsedMessage,
-        messageHistory: [...state.messageHistory.slice(-99), parsedMessage]
-      }));
-    }
+  setLastMessage: (message: WebSocketMessage) => {
+    set((state) => ({
+      lastMessage: message,
+      payload: message.payload,
+      messageHistory: [...state.messageHistory.slice(-99), message]
+    }));
   },
 
   clearHistory: () => set({ messageHistory: [] }),

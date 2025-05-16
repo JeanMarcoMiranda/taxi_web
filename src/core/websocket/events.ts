@@ -1,5 +1,3 @@
-// src/core/websocket/events.ts
-
 // Eventos de autenticación
 export const WebSocketEvents = {
   SIGNIN: 'signin',
@@ -19,9 +17,12 @@ export interface WebSocketMessage<T = unknown> {
 
 // Tipos para payloads específicos
 export interface SignInPayload {
-  username: string;
+  login: string;
   password: string;
 }
+
+// Tipos para lo mensajes recibidos
+export type WebSocketResponse = SignInSuccessPayload | SignInErrorPayload;
 
 export interface SignInSuccessPayload {
   status: number;

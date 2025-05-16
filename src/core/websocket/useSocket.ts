@@ -1,7 +1,7 @@
 // src/core/websocket/useSocket.ts
 import { useCallback, useEffect } from 'react';
 import useWebSocket, { ReadyState } from 'react-use-websocket';
-import { type WebSocketEventType } from './events';
+import { WebSocketEvents, type SignInErrorPayload, type SignInSuccessPayload, type WebSocketEventType, type WebSocketMessage, type WebSocketResponse } from './events';
 import { useSocketStore } from './store';
 import { useAuthStore } from '@/features/auth/store';
 import { createSocketMessage, getWebSocketOptions, WS_URL } from './socket';
@@ -32,17 +32,46 @@ export const useSocket = (): UseSocketReturn => {
     if (lastMessage) {
       try {
         // Parsear el mensaje para asegurar que tiene el formato esperado
-        const parsedMessage = JSON.parse(lastMessage.data);
-        if (
-          typeof parsedMessage === 'object' &&
-          parsedMessage !== null &&
-          'action' in parsedMessage &&
-          'payload' in parsedMessage
-        ) {
-          setLastMessage(parsedMessage);
+        const parsedMessage = JSON.parse(lastMessage.data) as WebSocketResponse;
+
+        console.log("Mensaje WebSocket recibido:", parsedMessage);
+
+        if ('data' in parsedMessage && parsedMessage.data !== null && parsedMessage.status == 200) {
+          const successPayload = parsedMessage as SignInSuccessPayload
+
+          if (
+            successPayload.data?.token &&
+            successPayload.data?.user
+          ) {
+            // Mapear a WebSocketMessage para compatibilidad con el store
+            const mappedMessage: WebSocketMessage = {
+              action: WebSocketEvents.SIGNIN_SUCCESS,
+              payload: successPayload
+            };
+
+            setLastMessage(mappedMessage);
+            setLoading(false);
+          } else {
+            console.warn('Payload de SIGNIN_SUCCESS inválido:', parsedMessage);
+            setLoading(false);
+          }
+        } else if ('error' in parsedMessage && parsedMessage.status === 401) {
+          const errorPayload = parsedMessage as SignInErrorPayload;
+          if (errorPayload.error) {
+            // Mapear a WebSocketMessage para compatibilidad con el store
+            const mappedMessage: WebSocketMessage = {
+              action: WebSocketEvents.SIGNIN_ERROR,
+              payload: errorPayload
+            };
+            setLastMessage(mappedMessage);
+            setLoading(false);
+          } else {
+            console.warn('Payload de SIGNIN_ERROR inválido:', parsedMessage);
+            setLoading(false);
+          }
         } else {
+          console.warn('Mensaje WebSocket desconocido:', parsedMessage);
           setLoading(false);
-          console.warn('Mensaje WebSocket inválido:', parsedMessage);
         }
       } catch (error) {
         setLoading(false);

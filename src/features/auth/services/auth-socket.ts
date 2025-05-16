@@ -11,7 +11,7 @@ import { useAuthStore } from '../store';
 import { useSocketStore } from '@/core/websocket/store';
 
 export interface UseAuthSocketReturn {
-  login: (username: string, password: string) => void;
+  login: (login: string, password: string) => void;
   logout: () => void;
   error: string | null;
   isLoading: boolean;
@@ -25,16 +25,18 @@ export const useAuthSocket = (): UseAuthSocketReturn => {
 
   // Login vía WebSocket
   const login = useCallback(
-    (username: string, password: string): void => {
+    (login: string, password: string): void => {
       if (readyState !== 1) {
-        setError('WebSocket no está conectado');
+        setError('No se puede iniciar sesión: WebSocket no está conectado');
         return;
       }
       setLoading(true);
       setError(null);
-      const payload: SignInPayload = { username, password };
+      const payload: SignInPayload = { login, password };
       send(WebSocketEvents.SIGNIN, payload);
-    }, [send, readyState, setLoading, setError]);
+    },
+    [send, readyState, setLoading, setError]
+  );
 
   // Logout vía WebSocket
   const logout = useCallback((): void => {

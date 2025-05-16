@@ -16,8 +16,14 @@ export const getWebSocketOptions = (token?: string): Options => ({
 });
 
 // Función para formatear mensajes al servidor
-export function createSocketMessage<T>(type: WebSocketEventType, payload: T): string {
-  return JSON.stringify({ type, payload });
+export function createSocketMessage<T>(action: WebSocketEventType, payload: T): string {
+  const message = {
+    action,
+    payload,
+  }
+
+  console.log("Message to send:", message);
+  return JSON.stringify({ action, payload });
 }
 
 // Parser tipado para mensajes recibidos
