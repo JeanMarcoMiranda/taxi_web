@@ -1,12 +1,12 @@
 import type React from "react"
 import { useForm } from 'react-hook-form';
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { Button } from "@/common/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/common/components/ui/card"
+import { Input } from "@/common/components/ui/input"
+import { Label } from "@/common/components/ui/label"
 import { useAuthSocket } from "../services/auth-socket"
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Alert, AlertDescription } from "@/common/components/ui/alert";
+import { cn } from "@/core/utils/cn";
 
 // Tipos para los datos del formulario
 interface LoginFormData {
