@@ -20,39 +20,43 @@ interface AuthState {
 
 export const useAuthStore = create<AuthState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       user: null,
       token: null,
+      isAuthenticated: false,
       isLoading: false,
       error: null,
-      get isAuthenticated() {
-        return !!get().token && !!get().user;
-      },
 
-      setUser: (user) => set({ user }),
+      setUser: (user) =>
+        set((state) => ({
+          user,
+          isAuthenticated: !!user && !!state.token,
+        })),
 
-      setToken: (token) => {
-        set({ token });
-      },
+      setToken: (token) =>
+        set((state) => ({
+          token,
+          isAuthenticated: !!token && !!state.user,
+        })),
 
       setError: (error) => set({ error }),
 
       setLoading: (isLoading) => set({ isLoading }),
 
-      logout: () => {
-        set({ user: null, token: null, error: null });
-      }
+      logout: () => set({ user: null, token: null, isAuthenticated: false, error: null }),
     }),
     {
-      name: 'auth-storage', // Nombre de la clave en el almacenamiento local
-      partialize: (state) => ({ token: state.token, user: state.user }), // Solo persistir el token
+      name: 'auth-storage',
+      partialize: (state) => ({ token: state.token, user: state.user }),
       onRehydrateStorage: () => (state) => {
-        // Validar datos al rehidratar
         if (state?.token && !isValidToken(state.token)) {
           state.token = null;
           state.user = null;
+          state.isAuthenticated = false;
+        } else if (state) {
+          state.isAuthenticated = !!state.token && !!state.user;
         }
-      }
+      },
     }
   )
 );

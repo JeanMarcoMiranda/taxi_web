@@ -9,6 +9,7 @@ import {
 } from '@/core/websocket/events';
 import { useAuthStore } from '../store';
 import { useSocketStore } from '@/core/websocket/store';
+import { useNavigate } from 'react-router-dom';
 
 export interface UseAuthSocketReturn {
   login: (login: string, password: string) => void;
@@ -22,6 +23,7 @@ export const useAuthSocket = (): UseAuthSocketReturn => {
   const { setUser, setToken, setError, setLoading, error, isLoading, logout: authLogout } =
     useAuthStore();
   const { lastMessage } = useSocketStore();
+  const navigate = useNavigate();
 
   // Login vía WebSocket
   const login = useCallback(
@@ -55,6 +57,7 @@ export const useAuthSocket = (): UseAuthSocketReturn => {
         setToken(data.token);
         setLoading(false);
         setError(null);
+        navigate('/dashboard');
         break;
       }
       case WebSocketEvents.SIGNIN_ERROR: {

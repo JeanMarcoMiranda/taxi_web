@@ -40,7 +40,7 @@ const router = createBrowserRouter([
     children: [
       {
         path: '/dashboard',
-        element: <DashboardPage />,
+        element: <Suspense fallback={<div>Loading...</div>}><DashboardPage /></Suspense>,
       }
       // {
       //   element: <MainLayout />,
