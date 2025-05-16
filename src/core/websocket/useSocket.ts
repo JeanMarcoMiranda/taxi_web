@@ -14,7 +14,7 @@ export interface UseSocketReturn {
 }
 
 export const useSocket = (): UseSocketReturn => {
-  const token = useAuthStore((state) => state.token);
+  const { token, setLoading } = useAuthStore();
   const {
     setLastMessage,
     setConnectionStatus,
@@ -41,9 +41,11 @@ export const useSocket = (): UseSocketReturn => {
         ) {
           setLastMessage(parsedMessage);
         } else {
+          setLoading(false);
           console.warn('Mensaje WebSocket inválido:', parsedMessage);
         }
       } catch (error) {
+        setLoading(false);
         console.error('Error al parsear mensaje WebSocket:', error);
       }
     }
