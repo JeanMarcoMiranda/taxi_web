@@ -1,10 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import "./styles/global.css"
-import AuthRootPage from './features/auth/pages'
+import App from './App'
+import "./assets/styles/global.css"
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <AuthRootPage />
+    <App />
   </StrictMode>,
 )

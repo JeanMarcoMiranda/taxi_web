@@ -1,0 +1,68 @@
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import PrivateRoute from './PrivateRoute';
+import PublicRoute from './PublicRoute';
+import NotFoundPage from '../pages/NotFoundPage';
+
+// Lazy-loaded pages
+const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
+const DashboardPage = lazy(() => import('../pages/dashboard/DashboardPage'));
+
+const router = createBrowserRouter([
+  {
+    element: <PublicRoute />,
+    children: [
+      // {
+      //   element: <AuthLayout />,
+      //   children: [
+      //     {
+      //       path: '/login',
+      //       element: (
+      //         <Suspense fallback={<div>Loading...</div>}>
+      //           <LoginPage />
+      //         </Suspense>
+      //       ),
+      //     },
+      //   ],
+      // },
+      {
+        path: '/login',
+        element: (
+          <Suspense fallback={<div>Loading...</div>}>
+            <LoginPage />
+          </Suspense>
+        )
+      }
+    ],
+  },
+  {
+    element: <PrivateRoute />,
+    children: [
+      {
+        path: '/dashboard',
+        element: <DashboardPage />,
+      }
+      // {
+      //   element: <MainLayout />,
+      //   children: [
+      //     {
+      //       path: '/dashboard',
+      //       element: (
+      //         <Suspense fallback={<div>Loading...</div>}>
+      //           <DashboardPage />
+      //         </Suspense>
+      //       ),
+      //     },
+      //   ],
+      // },
+    ],
+  },
+  {
+    path: '*',
+    element: <NotFoundPage />,
+  },
+]);
+
+const AppRoutes = () => <RouterProvider router={router} />;
+
+export default AppRoutes;
