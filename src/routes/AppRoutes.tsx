@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react';
 import PrivateRoute from './PrivateRoute';
 import PublicRoute from './PublicRoute';
 import NotFoundPage from '../pages/NotFoundPage';
+import MainLayout from '@/layouts/MainLayout';
 
 // Lazy-loaded pages
 const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
@@ -38,23 +39,23 @@ const router = createBrowserRouter([
   {
     element: <PrivateRoute />,
     children: [
-      {
-        path: '/dashboard',
-        element: <Suspense fallback={<div>Loading...</div>}><DashboardPage /></Suspense>,
-      }
       // {
-      //   element: <MainLayout />,
-      //   children: [
-      //     {
-      //       path: '/dashboard',
-      //       element: (
-      //         <Suspense fallback={<div>Loading...</div>}>
-      //           <DashboardPage />
-      //         </Suspense>
-      //       ),
-      //     },
-      //   ],
-      // },
+      //   path: '/dashboard',
+      //   element: <Suspense fallback={<div>Loading...</div>}><DashboardPage /></Suspense>,
+      // }
+      {
+        element: <MainLayout />,
+        children: [
+          {
+            path: '/dashboard',
+            element: (
+              <Suspense fallback={<div>Loading...</div>}>
+                <DashboardPage />
+              </Suspense>
+            ),
+          },
+        ],
+      },
     ],
   },
   {
