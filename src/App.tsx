@@ -1,5 +1,6 @@
 import AppRoutes from './routes/AppRoutes'
 import { useSocket } from './core/websocket';
+import { GlobalSheet } from './common/components/globalSheet/GlobalSheet';
 
 function App() {
 
@@ -8,7 +9,10 @@ function App() {
   const { connectionStatus } = useSocket();
 
   return (
-    <AppRoutes />
+    <>
+      <AppRoutes />
+      <GlobalSheet />
+    </>
   )
 }
 
