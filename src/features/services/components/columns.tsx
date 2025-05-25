@@ -79,19 +79,14 @@ export function getActiveServiceColumns(
       },
     },
     {
-      id: "actions",
-      cell: ({ row }) => (
-        <DataTableRowActions
-          defaultActions={{
-            onEdit: () => {
-              openEditModal(row.original);
-            },
-            onDelete: () => {
-              openDeleteModal(row.original);
-            },
-          }}
-        />
+      accessorKey: "created_at",
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title="Fecha de Creación" />
       ),
+      cell: ({ row }) => (
+        <div>{new Date(row.getValue("created_at")).toLocaleString()}</div>
+      ),
+      filterFn: "dateRange",
     },
   ];
 }

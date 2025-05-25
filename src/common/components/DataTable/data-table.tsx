@@ -65,6 +65,24 @@ export function DataTable<TData, TValue>({
     getSortedRowModel: getSortedRowModel(),
     getFacetedRowModel: getFacetedRowModel(),
     getFacetedUniqueValues: getFacetedUniqueValues(),
+    filterFns: {
+      dateRange: (row, columnId, filterValue: [string, string]) => {
+        const [startDate, endDate] = filterValue;
+        if (!startDate && !endDate) return true;
+
+        const rowValue = row.getValue(columnId);
+        const rowDate = rowValue instanceof Date
+          ? rowValue
+          : new Date(String(rowValue));
+
+        const start = startDate ? new Date(startDate) : null;
+        const end = endDate ? new Date(endDate) : null;
+
+        if (start && rowDate < start) return false;
+        if (end && rowDate > end) return false;
+        return true;
+      },
+    },
   });
 
   return (
