@@ -3,6 +3,7 @@ import { DataTableColumnHeader } from "@/common/components/DataTable/data-table-
 import { DataTableRowActions } from "@/common/components/DataTable/data-table-row-actions";
 import type { Service } from "@/core/websocket/events";
 import { Checkbox } from "@/common/components/ui/checkbox";
+import { Badge } from "@/common/components/ui/badge";
 
 /**
  * Genera la definición de columnas para la tabla de servicios.
@@ -63,7 +64,19 @@ export function getActiveServiceColumns(
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title="Estado del Servicio" />
       ),
-      cell: ({ row }) => <div>{row.getValue("service_status")}</div>,
+      cell: ({ row }) => {
+        const serviceStatus = row.getValue("service_status");
+
+        return serviceStatus === "active" ? (
+          <Badge variant="success">
+            Activo
+          </Badge>
+        ) : (
+          <Badge variant="destructive">
+            Inactivo
+          </Badge>
+        )
+      },
     },
     {
       id: "actions",

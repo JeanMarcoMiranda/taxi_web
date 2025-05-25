@@ -23,10 +23,6 @@ const ActiveServicesTable = () => {
         <DataTable
           data={activeServices || []}
           columns={columns}
-          toolbarProps={{
-            searchColumnId: 'taxi_number',
-            searchPlaceholder: 'Servicios Activos',
-          }}
         />
       )}
     </>
