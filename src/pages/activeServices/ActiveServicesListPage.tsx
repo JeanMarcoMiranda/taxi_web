@@ -2,7 +2,10 @@ import ActiveServicesTable from '@/features/services/components/ActiveServicesTa
 
 const ActiveServicesListPage = () => {
   return (
-    <ActiveServicesTable />
+    <div>
+      <h1 className="text-2xl font-bold mb-4">Active Services</h1>
+      <ActiveServicesTable />
+    </div>
   )
 }
 

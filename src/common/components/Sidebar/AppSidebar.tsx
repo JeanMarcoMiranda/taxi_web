@@ -1,9 +1,9 @@
 import type * as React from "react"
 
-import { AppSidebarHeader } from "./AppSidebarHeader"
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -14,6 +14,9 @@ import {
   SidebarRail,
 } from "@/common/components/ui/sidebar"
 import { Link } from "react-router-dom"
+import { AppSidebarHeader } from "./AppSidebarHeader"
+import { Button } from "../ui/button"
+import { useAuthStore } from "@/features/auth/store"
 
 // This is sample data.
 const data = {
@@ -42,6 +45,8 @@ const data = {
 }
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { logout } = useAuthStore()
+
   return (
     <Sidebar {...props}>
       <SidebarHeader>
@@ -68,6 +73,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           </SidebarGroup>
         ))}
       </SidebarContent>
+      <SidebarFooter>
+        <Button onClick={logout} className="w-full" asChild>
+          <span>Logout</span>
+        </Button>
+      </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   )

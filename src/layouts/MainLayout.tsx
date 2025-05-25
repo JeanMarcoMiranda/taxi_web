@@ -1,4 +1,4 @@
-import { AppSidebar } from "@/common/components/AppSidebar"
+import { AppSidebar } from "@/common/components/Sidebar/AppSidebar"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -31,9 +31,9 @@ export default function MainLayout() {
             </BreadcrumbList>
           </Breadcrumb>
         </header>
-        <div className="flex flex-1 flex-col gap-4 p-4">
+        <main className="flex h-full flex-1 flex-col space-y-8 p-8">
           <Outlet />
-        </div>
+        </main>
       </SidebarInset>
     </SidebarProvider>
   )
