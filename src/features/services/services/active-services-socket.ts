@@ -5,6 +5,7 @@ import {
   type GetServicesByFilterPayload,
   type ActiveServicesFilteredPayload,
   type Service,
+  type SignInErrorPayload,
 } from '@/core/websocket/events';
 import { useSocketStore } from '@/core/websocket/store';
 import { useAuthStore } from '@/features/auth/store';
@@ -20,7 +21,7 @@ export interface UseServicesSocketReturn {
 
 export const useActiveServicesSocket = (): UseServicesSocketReturn => {
   const { send, readyState } = useSocket();
-  const { token } = useAuthStore();
+  const { token, logout } = useAuthStore();
   const { lastMessage } = useSocketStore();
   const { setActiveServices, setLoading, setError, activeServices, isLoading, error, clearServices } =
     useServicesStore();
@@ -58,6 +59,15 @@ export const useActiveServicesSocket = (): UseServicesSocketReturn => {
         setError('Error al obtener servicios: Datos inválidos');
         setLoading(false);
       }
+    } else if (lastMessage.action === WebSocketEvents.SIGNIN_ERROR) {
+      const { error } = lastMessage.payload as SignInErrorPayload;
+      setLoading(false);
+      if (error === "Invalid Admin credentials") {
+        setError('Error de autenticación: Credenciales inválidas');
+        logout();
+      }
+    } else {
+      console.warn('Mensaje WebSocket no manejado:', lastMessage);
     }
   }, [lastMessage, setActiveServices, setLoading, setError]);
 
