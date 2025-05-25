@@ -1,7 +1,7 @@
 // src/core/websocket/useSocket.ts
 import { useCallback, useEffect } from 'react';
 import useWebSocket, { ReadyState } from 'react-use-websocket';
-import { WebSocketEvents, type SignInErrorPayload, type SignInSuccessPayload, type WebSocketEventType, type WebSocketMessage, type WebSocketResponse } from './events';
+import { WebSocketEvents, type ActiveServicesFilteredPayload, type SignInErrorPayload, type SignInSuccessPayload, type WebSocketEventType, type WebSocketMessage, type WebSocketResponse } from './events';
 import { useSocketStore } from './store';
 import { useAuthStore } from '@/features/auth/store';
 import { createSocketMessage, getWebSocketOptions, WS_URL } from './socket';
@@ -36,23 +36,54 @@ export const useSocket = (): UseSocketReturn => {
 
         console.log("Mensaje WebSocket recibido:", parsedMessage);
 
-        if ('data' in parsedMessage && parsedMessage.data !== null && parsedMessage.status == 200) {
-          const successPayload = parsedMessage as SignInSuccessPayload
-
+        if ('data' in parsedMessage && parsedMessage.status === 200) {
+          // Manage SIGNIN_SUCCESS
           if (
-            successPayload.data?.token &&
-            successPayload.data?.user
+            parsedMessage.data &&
+            'token' in parsedMessage.data &&
+            'user' in parsedMessage.data
           ) {
-            // Mapear a WebSocketMessage para compatibilidad con el store
-            const mappedMessage: WebSocketMessage = {
-              action: WebSocketEvents.SIGNIN_SUCCESS,
-              payload: successPayload
-            };
+            const successPayload = parsedMessage as SignInSuccessPayload;
 
-            setLastMessage(mappedMessage);
-            setLoading(false);
+            if (successPayload.data?.token && successPayload.data?.user) {
+              // Mapear a WebSocketMessage para compatibilidad con el store
+              const mappedMessage: WebSocketMessage = {
+                action: WebSocketEvents.SIGNIN_SUCCESS,
+                payload: successPayload,
+              };
+
+              setLastMessage(mappedMessage);
+              setLoading(false);
+            } else {
+              console.warn('Payload de SIGNIN_SUCCESS inválido:', parsedMessage);
+              setLoading(false);
+            }
+          }
+          // Manage GETSERVICESBYFILTER
+          else if (
+            parsedMessage.data &&
+            'allActiveServices' in parsedMessage.data
+          ) {
+            const servicesPayload = parsedMessage as ActiveServicesFilteredPayload;
+
+            if (servicesPayload.data?.allActiveServices) {
+              // Mapear a WebSocketMessage para compatibilidad con el store
+              const mappedMessage: WebSocketMessage = {
+                action: WebSocketEvents.GETACTIVESERVICES_SUCCESS,
+                payload: servicesPayload,
+              };
+
+              setLastMessage(mappedMessage);
+              setLoading(false);
+            } else {
+              console.warn(
+                'Payload de GETSERVICESBYFILTER inválido:',
+                parsedMessage
+              );
+              setLoading(false);
+            }
           } else {
-            console.warn('Payload de SIGNIN_SUCCESS inválido:', parsedMessage);
+            console.warn('Payload de data inválido:', parsedMessage);
             setLoading(false);
           }
         } else if ('error' in parsedMessage && parsedMessage.status === 401) {

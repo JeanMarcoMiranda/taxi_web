@@ -67,8 +67,6 @@ const DriverPopup = ({ driver, onAssignService, onViewDetails }) => {
 const AssignServiceForm = ({ driver }) => {
   return (
     <div className="p-4">
-      <h2 className="text-lg font-semibold mb-4">Assign Service to {driver.name}</h2>
-      {/* Aquí puedes agregar un formulario para asignar un servicio */}
       <form>
         <div className="mb-4">
           <label htmlFor="service" className="block text-sm font-medium text-gray-700">
@@ -134,7 +132,7 @@ const DashboardPage = () => {
   };
 
   return (
-    <div className="relative h-full w-full overflow-hidden">
+    <div className="relative h-full w-full overflow-hidden" style={{ zIndex: 1 }}>
       <MapContainer
         center={position}
         zoom={13}
