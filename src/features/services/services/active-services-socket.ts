@@ -11,7 +11,7 @@ import { useAuthStore } from '@/features/auth/store';
 import { useServicesStore } from '../store';
 
 export interface UseServicesSocketReturn {
-  fetchActiveServices: () => void;
+  fetchActiveServices: (filter: GetServicesByFilterPayload['filter']) => void;
   activeServices: Service[] | null;
   isLoading: boolean;
   error: string | null;
@@ -62,7 +62,7 @@ export const useActiveServicesSocket = (): UseServicesSocketReturn => {
   }, [lastMessage, setActiveServices, setLoading, setError]);
 
   return {
-    fetchActiveServices: () => fetchServices('active'),
+    fetchActiveServices: fetchServices,
     activeServices: activeServices,
     isLoading,
     error,
