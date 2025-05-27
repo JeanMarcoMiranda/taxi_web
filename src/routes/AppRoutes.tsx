@@ -5,6 +5,7 @@ import PublicRoute from './PublicRoute';
 import NotFoundPage from '../pages/NotFoundPage';
 import MainLayout from '@/layouts/MainLayout';
 import ActiveServicesListPage from '@/pages/activeServices/ActiveServicesListPage';
+import CompletedServicesListPage from '@/pages/completedServices/CompletedServicesListPage';
 
 // Lazy-loaded pages
 const LoginPage = lazy(() => import('../pages/auth/LoginPage'));
@@ -60,6 +61,14 @@ const router = createBrowserRouter([
             element: (
               <Suspense fallback={<div>Loading...</div>}>
                 <ActiveServicesListPage />
+              </Suspense>
+            ),
+          },
+          {
+            path: '/completed-services',
+            element: (
+              <Suspense fallback={<div>Loading...</div>}>
+                <CompletedServicesListPage />
               </Suspense>
             ),
           },

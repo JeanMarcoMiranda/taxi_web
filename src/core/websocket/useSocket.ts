@@ -1,7 +1,17 @@
 // src/core/websocket/useSocket.ts
 import { useCallback, useEffect } from 'react';
 import useWebSocket, { ReadyState } from 'react-use-websocket';
-import { WebSocketEvents, type ActiveServicesFilteredPayload, type SignInErrorPayload, type SignInSuccessPayload, type WebSocketEventType, type WebSocketMessage, type WebSocketResponse } from './events';
+import {
+  WebSocketEvents,
+  type ServicesFilteredPayload,
+  type SignInErrorPayload,
+  type SignInSuccessPayload,
+  type UserOnlinePayload,
+  type UserUpdateLocationPayload,
+  type WebSocketEventType,
+  type WebSocketMessage,
+  type WebSocketResponse
+} from './events';
 import { useSocketStore } from './store';
 import { useAuthStore } from '@/features/auth/store';
 import { createSocketMessage, getWebSocketOptions, WS_URL } from './socket';
@@ -59,12 +69,36 @@ export const useSocket = (): UseSocketReturn => {
               setLoading(false);
             }
           }
+          // Manage USERONLINE
+          else if (parsedMessage.data && 'userId' in parsedMessage) {
+            const userOnlinePayload = parsedMessage as UserOnlinePayload;
+            const mappedMessage: WebSocketMessage = {
+              action: WebSocketEvents.USER_ONLINE,
+              payload: userOnlinePayload,
+            };
+            setLastMessage(mappedMessage);
+            setLoading(false);
+          }
+
+          else if (
+            'userId' in parsedMessage &&
+            'latitude' in parsedMessage &&
+            'longitude' in parsedMessage
+          ) {
+            const updateLocationPayload = parsedMessage as UserUpdateLocationPayload;
+            const mappedMessage: WebSocketMessage = {
+              action: WebSocketEvents.USER_UPDATE_LOCATION,
+              payload: updateLocationPayload,
+            };
+            setLastMessage(mappedMessage);
+            setLoading(false);
+          }
           // Manage GETSERVICESBYFILTER
           else if (
             parsedMessage.data &&
             'allActiveServices' in parsedMessage.data
           ) {
-            const servicesPayload = parsedMessage as ActiveServicesFilteredPayload;
+            const servicesPayload = parsedMessage as ServicesFilteredPayload;
 
             if (servicesPayload.data?.allActiveServices) {
               // Mapear a WebSocketMessage para compatibilidad con el store

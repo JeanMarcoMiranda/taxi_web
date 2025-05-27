@@ -1,6 +1,7 @@
 // Eventos de autenticación
 export const WebSocketEvents = {
   GETSERVICESBYFILTER: 'admin.services',
+  ASSINGSERVICE: 'admin.send.service',
   SIGNIN: 'signin',
   SIGNOUT: 'signout',
 
@@ -8,6 +9,9 @@ export const WebSocketEvents = {
   SIGNIN_SUCCESS: 'signin_success',
   SIGNIN_ERROR: 'signin_error',
   GETACTIVESERVICES_SUCCESS: 'get_active_services',
+  GETCOMPLETEDSERVICES_SUCCESS: 'get_completed_services',
+  USER_ONLINE: 'admin.event.online',
+  USER_UPDATE_LOCATION: 'admin.event.updateLocation',
 } as const;
 
 // Tipo para las claves de WebSocketEvents
@@ -30,8 +34,35 @@ export interface GetServicesByFilterPayload {
   token: string;
 }
 
+export interface AssingServicePayload {
+  userId: number;
+  serviceId: number;
+  token: string;
+  clientName: string;
+  clientPhone: string;
+  clientPickupAddress: string;
+  clientPickupCity: string;
+  clientPickupZip: string;
+  clientPickupCountry: string;
+}
+
+
 // Tipos para lo mensajes recibidos
-export type WebSocketResponse = SignInSuccessPayload | SignInErrorPayload | ActiveServicesFilteredPayload;
+export type WebSocketResponse =
+  SignInSuccessPayload |
+  SignInErrorPayload |
+  ServicesFilteredPayload |
+  UserOnlinePayload
+
+export interface UserOnlinePayload {
+  userId: number
+}
+
+export interface UserUpdateLocationPayload {
+  userId: number;
+  latitude: number;
+  longitude: number;
+}
 
 export interface SignInSuccessPayload {
   status: number;
@@ -46,7 +77,7 @@ export interface SignInErrorPayload {
   error: string;
 }
 
-export interface ActiveServicesFilteredPayload {
+export interface ServicesFilteredPayload {
   status: number;
   data: {
     allActiveServices: Service[];

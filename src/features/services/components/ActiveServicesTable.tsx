@@ -1,39 +1,44 @@
 import { useEffect } from 'react'
-import { useActiveServicesSocket } from '../services/active-services-socket'
 import { getActiveServiceColumns } from './columns'
 import { DataTable } from '@/common/components/DataTable/data-table'
+import { useServicesSocket } from '../services/services-socket'
 
 const ActiveServicesTable = () => {
-  const { fetchActiveServices, activeServices, isLoading, error } = useActiveServicesSocket()
+  const { fetchServices, services, isLoading, error } = useServicesSocket()
 
   useEffect(() => {
-    fetchActiveServices('active');
-  }, [fetchActiveServices]);
+    fetchServices('active');
+  }, [fetchServices]);
 
 
   // getActiveServiceColumns is a function that returns the columns for the table
-  const columns = getActiveServiceColumns(() => { }, () => { })
+  const columns = getActiveServiceColumns()
 
-  return (
-    <>
-      {error && <div>Error: {error}</div>}
-      {isLoading ? (
-        <div>Loading...</div>
-      ) : (
-        <DataTable
-          data={activeServices || []}
-          columns={columns}
-          toolbarProps={{
-            dateFilter: {
-              columnId: 'created_at',
-              startDateLabel: 'Desde',
-              endDateLabel: 'Hasta',
-            },
-          }}
-        />
-      )}
-    </>
-  )
+  if (error) {
+    return <div>Error: {error}</div>
+  } else {
+    return (
+      <>
+        {isLoading ? (
+          <div>Loading...</div>
+        ) : (
+          <DataTable
+            data={services || []}
+            columns={columns}
+            toolbarProps={{
+              dateFilter: {
+                columnId: 'created_at',
+                startDateLabel: 'Desde',
+                endDateLabel: 'Hasta',
+              },
+            }}
+          />
+        )}
+      </>
+    )
+  }
+
+
 }
 
 export default ActiveServicesTable

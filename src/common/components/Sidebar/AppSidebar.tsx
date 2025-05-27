@@ -37,7 +37,7 @@ const data = {
         },
         {
           title: "Service History",
-          url: "#",
+          url: "/completed-services",
         },
       ],
     },

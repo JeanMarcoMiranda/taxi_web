@@ -3,7 +3,7 @@ import { useSocket } from '@/core/websocket/useSocket';
 import {
   WebSocketEvents,
   type GetServicesByFilterPayload,
-  type ActiveServicesFilteredPayload,
+  type ServicesFilteredPayload,
   type Service,
   type SignInErrorPayload,
 } from '@/core/websocket/events';
@@ -12,18 +12,18 @@ import { useAuthStore } from '@/features/auth/store';
 import { useServicesStore } from '../store';
 
 export interface UseServicesSocketReturn {
-  fetchActiveServices: (filter: GetServicesByFilterPayload['filter']) => void;
-  activeServices: Service[] | null;
+  fetchServices: (filter: GetServicesByFilterPayload['filter']) => void;
+  services: Service[] | null;
   isLoading: boolean;
   error: string | null;
   clearServices: () => void;
 }
 
-export const useActiveServicesSocket = (): UseServicesSocketReturn => {
+export const useServicesSocket = (): UseServicesSocketReturn => {
   const { send, readyState } = useSocket();
   const { token, logout } = useAuthStore();
   const { lastMessage } = useSocketStore();
-  const { setActiveServices, setLoading, setError, activeServices, isLoading, error, clearServices } =
+  const { setServices, setLoading, setError, services, isLoading, error, clearServices } =
     useServicesStore();
 
   // Fetch services vía WebSocket
@@ -50,9 +50,9 @@ export const useActiveServicesSocket = (): UseServicesSocketReturn => {
     if (!lastMessage) return;
 
     if (lastMessage.action === WebSocketEvents.GETACTIVESERVICES_SUCCESS) {
-      const { data, status } = lastMessage.payload as ActiveServicesFilteredPayload;
+      const { data, status } = lastMessage.payload as ServicesFilteredPayload;
       if (status === 200 && data?.allActiveServices) {
-        setActiveServices(data.allActiveServices);
+        setServices(data.allActiveServices);
         setLoading(false);
         setError(null);
       } else {
@@ -69,11 +69,11 @@ export const useActiveServicesSocket = (): UseServicesSocketReturn => {
     } else {
       console.warn('Mensaje WebSocket no manejado:', lastMessage);
     }
-  }, [lastMessage, setActiveServices, setLoading, setError]);
+  }, [lastMessage, setServices, setLoading, setError]);
 
   return {
-    fetchActiveServices: fetchServices,
-    activeServices: activeServices,
+    fetchServices: fetchServices,
+    services: services,
     isLoading,
     error,
     clearServices,
