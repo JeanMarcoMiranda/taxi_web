@@ -77,13 +77,13 @@ export function DataTableToolbar<TData>({
             onChange={(event) =>
               searchColumn.setFilterValue(event.target.value)
             }
-            className="h-9 w-[150px] rounded-lg border border-gray-300 bg-white px-3 py-1 text-sm shadow-sm transition-colors focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 lg:w-[250px]"
+            className="h-9 w-[150px] rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-ring lg:w-[250px]"
           />
         )}
 
         {dateFilter && dateColumn && (
-          <div className="relative flex items-center space-x-2 rounded-md border border-gray-300 bg-white px-2 py-2.5 shadow-sm">
-            <span className="absolute -top-3 left-2 bg-white px-1 text-xs font-medium text-gray-700">
+          <div className="relative flex items-center space-x-2 rounded-md border border-border bg-background px-2 py-2.5 shadow-sm">
+            <span className="absolute -top-3 left-2 bg-background px-1 text-xs font-medium text-foreground">
               Filtro por fecha
             </span>
             <Popover open={isStartPopoverOpen} onOpenChange={setIsStartPopoverOpen}>
@@ -91,19 +91,19 @@ export function DataTableToolbar<TData>({
                 <Button
                   id={`${dateFilter.columnId}-start`}
                   variant="outline"
-                  className="h-8 w-[130px] justify-start text-left text-xs font-normal text-gray-900"
+                  className="h-8 w-[130px] justify-start text-left text-xs font-normal text-foreground border-border bg-background hover:bg-muted hover:text-foreground"
                 >
-                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  <CalendarIcon className="mr-2 h-4 w-4 text-foreground" />
                   {formatDate(
                     (dateColumn.getFilterValue() as [string, string] | undefined)?.[0] ?? ""
                   ) || (
-                      <span className="text-gray-500">
+                      <span className="text-muted-foreground">
                         {dateFilter.startDateLabel ?? "From"}
                       </span>
                     )}
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="start">
+              <PopoverContent className="w-auto p-0 bg-background border-border text-foreground">
                 <Calendar
                   mode="single"
                   selected={
@@ -122,6 +122,7 @@ export function DataTableToolbar<TData>({
                     setIsStartPopoverOpen(false);
                   }}
                   initialFocus
+                  className="bg-background text-foreground border-border"
                 />
               </PopoverContent>
             </Popover>
@@ -130,19 +131,19 @@ export function DataTableToolbar<TData>({
                 <Button
                   id={`${dateFilter.columnId}-end`}
                   variant="outline"
-                  className="h-8 w-[130px] justify-start text-left text-xs font-normal text-gray-900"
+                  className="h-8 w-[130px] justify-start text-left text-xs font-normal text-foreground border-border bg-background hover:bg-muted hover:text-foreground"
                 >
-                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  <CalendarIcon className="mr-2 h-4 w-4 text-foreground" />
                   {formatDate(
                     (dateColumn.getFilterValue() as [string, string] | undefined)?.[1] ?? ""
                   ) || (
-                      <span className="text-gray-500">
+                      <span className="text-muted-foreground">
                         {dateFilter.endDateLabel ?? "To"}
                       </span>
                     )}
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="start">
+              <PopoverContent className="w-auto p-0 bg-background border-border text-foreground">
                 <Calendar
                   mode="single"
                   selected={
@@ -161,13 +162,12 @@ export function DataTableToolbar<TData>({
                     setIsEndPopoverOpen(false);
                   }}
                   initialFocus
+                  className="bg-background text-foreground border-border"
                 />
               </PopoverContent>
             </Popover>
           </div>
         )}
-
-
 
         {filters?.map((filterConfig) => {
           const { columnId, title, options } = filterConfig;
@@ -190,10 +190,10 @@ export function DataTableToolbar<TData>({
           <Button
             variant="ghost"
             onClick={() => table.resetColumnFilters()}
-            className="h-8 px-2 lg:px-3"
+            className="h-8 px-2 text-foreground hover:bg-muted hover:text-foreground lg:px-3"
           >
             Reset
-            <X />
+            <X className="ml-2 h-4 w-4 text-foreground" />
           </Button>
         )}
       </div>

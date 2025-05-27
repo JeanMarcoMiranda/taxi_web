@@ -13,7 +13,7 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/common/components/ui/sidebar"
-import { Link } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 import { AppSidebarHeader } from "./AppSidebarHeader"
 import { Button } from "../ui/button"
 import { useAuthStore } from "@/features/auth/store"
@@ -23,13 +23,12 @@ const data = {
   versions: ["1.0.1", "1.1.0-alpha", "2.0.0-beta1"],
   navMain: [
     {
-      title: "Getting Started",
+      title: "Admin modules",
       url: "#",
       items: [
         {
           title: "Dashboard",
           url: "/dashboard",
-          isActive: true,
         },
         {
           title: "Active Services",
@@ -46,6 +45,7 @@ const data = {
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { logout } = useAuthStore()
+  const location = useLocation() // Get current route
 
   return (
     <Sidebar {...props}>
@@ -61,7 +61,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               <SidebarMenu>
                 {item.items.map((item) => (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild isActive={item.isActive}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={location.pathname === item.url}
+                    >
                       <Link to={item.url}>
                         <span>{item.title}</span>
                       </Link>
