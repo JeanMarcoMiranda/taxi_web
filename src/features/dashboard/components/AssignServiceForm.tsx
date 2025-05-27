@@ -13,6 +13,7 @@ import {
 } from '@/common/components/ui/form';
 import { Input } from '@/common/components/ui/input';
 import { Button } from '@/common/components/ui/button';
+import type { AssingServicePayload, User } from '@/core/websocket/events';
 
 // Validation schema using yup
 const formSchema = yup.object({
@@ -27,7 +28,13 @@ const formSchema = yup.object({
   clientPickupCountry: yup.string().required('Country is required'),
 }).required();
 
-const AssignServiceForm = ({ driver }) => {
+interface AssignServiceFormProps {
+  driver: User;
+  onCancel: () => void;
+  onAssignService: (payload: Omit<AssingServicePayload, 'token'>) => void;
+}
+
+const AssignServiceForm = ({ driver, onCancel, onAssignService }: AssignServiceFormProps) => {
   const { close } = useGlobalSheet();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -35,9 +42,8 @@ const AssignServiceForm = ({ driver }) => {
   const form = useForm({
     resolver: yupResolver(formSchema),
     defaultValues: {
-      userId: driver.id, // Pre-filled from driver
-      serviceId: 0, // Placeholder, could be dynamic
-      token: 'default-token', // Placeholder, should come from auth context
+      userId: driver.id,
+      serviceId: 0, // Considerar obtener este valor dinámicamente
       clientName: '',
       clientPhone: '',
       clientPickupAddress: '',
@@ -50,10 +56,13 @@ const AssignServiceForm = ({ driver }) => {
   const handleSubmit = async (data) => {
     setIsLoading(true);
     try {
-      console.log('Submitting service assignment:', data);
-      // Simulate API call delay
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      close(); // Close the sheet on successful submission
+      console.log('Submitting service assignment:', {
+        ...data,
+        driverName: `${driver.name} ${driver.lastname}`,
+      });
+      // Usar la función assignService del hook
+      onAssignService(data);
+      close(); // Cerrar el formulario tras el envío
     } catch (error) {
       console.error('Submission error:', error);
     } finally {
@@ -63,6 +72,13 @@ const AssignServiceForm = ({ driver }) => {
 
   return (
     <div className="h-full flex flex-col">
+      {/* Encabezado informativo con el nombre del conductor */}
+      <div className="p-4 border-b border-border">
+        <h3 className="text-sm font-bold text-foreground uppercase tracking-wide">
+          Assign Service to {driver.name} {driver.lastname}
+        </h3>
+      </div>
+
       {/* Scrollable Form Content */}
       <Form {...form}>
         <form
@@ -72,7 +88,6 @@ const AssignServiceForm = ({ driver }) => {
           {/* Hidden fields */}
           <input type="hidden" {...form.register('userId')} value={form.getValues('userId')} />
           <input type="hidden" {...form.register('serviceId')} value={form.getValues('serviceId')} />
-          <input type="hidden" {...form.register('token')} value={form.getValues('token')} />
 
           {/* Client Information Section */}
           <div className="space-y-4">
@@ -211,7 +226,10 @@ const AssignServiceForm = ({ driver }) => {
             type="button"
             variant="outline"
             className="flex-1 text-foreground hover:bg-muted"
-            onClick={close}
+            onClick={() => {
+              onCancel();
+              close();
+            }}
             disabled={isLoading}
           >
             Cancel
