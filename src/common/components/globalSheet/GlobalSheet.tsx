@@ -10,13 +10,13 @@ export const GlobalSheet: React.FC = () => {
     <Sheet open={isOpen} onOpenChange={(open) => {
       if (!open) closeSheet();
     }}>
-      <SheetContent>
+      <SheetContent className="flex flex-col h-full">
         <SheetHeader>
-          <SheetTitle>{title}</SheetTitle>
-          {description && <SheetDescription>{description}</SheetDescription>}
+          <SheetTitle className="text-lg font-bold">{title}</SheetTitle>
+          {description && <SheetDescription className="text-sm text-muted-foreground">{description}</SheetDescription>}
         </SheetHeader>
 
-        <div className="mt-6">
+        <div className="flex-1 overflow-y-auto mt-6">
           {content}
         </div>
       </SheetContent>
