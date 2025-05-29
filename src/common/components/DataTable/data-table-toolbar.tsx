@@ -84,7 +84,7 @@ export function DataTableToolbar<TData>({
         {dateFilter && dateColumn && (
           <div className="relative flex items-center space-x-2 rounded-md border border-border bg-background px-2 py-2.5 shadow-sm">
             <span className="absolute -top-3 left-2 bg-background px-1 text-xs font-medium text-foreground">
-              Filtro por fecha
+              Filter by date
             </span>
             <Popover open={isStartPopoverOpen} onOpenChange={setIsStartPopoverOpen}>
               <PopoverTrigger asChild>

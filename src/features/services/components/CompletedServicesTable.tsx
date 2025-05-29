@@ -23,6 +23,13 @@ const CompletedServicesTable = () => {
           <DataTable
             data={services || []}
             columns={columns}
+            toolbarProps={{
+              dateFilter: {
+                columnId: 'created_at',
+                startDateLabel: 'From',
+                endDateLabel: 'To',
+              }
+            }}
           />
         )}
       </>

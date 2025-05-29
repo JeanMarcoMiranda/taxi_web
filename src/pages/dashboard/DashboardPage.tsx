@@ -102,7 +102,7 @@ const DashboardPage = () => {
     <div className="relative h-full w-full overflow-hidden" style={{ zIndex: 1 }}>
       <MapContainer
         center={position}
-        zoom={13}
+        zoom={6}
         className="h-full w-full"
         aria-label="Interactive map of Mexico City"
       >

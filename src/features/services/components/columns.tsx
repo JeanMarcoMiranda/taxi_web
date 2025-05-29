@@ -36,7 +36,7 @@ export function getActiveServiceColumns(): ColumnDef<Service>[] {
     {
       accessorKey: "taxi_number",
       header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Número de Taxi" />
+        <DataTableColumnHeader column={column} title="Taxi Number" />
       ),
       cell: ({ row }) => <div>{row.getValue("taxi_number")}</div>,
     },
@@ -44,32 +44,32 @@ export function getActiveServiceColumns(): ColumnDef<Service>[] {
     {
       accessorKey: "client_name",
       header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Nombre del Cliente" />
+        <DataTableColumnHeader column={column} title="Client Name" />
       ),
       cell: ({ row }) => <div>{row.getValue("client_name")}</div>,
     },
     {
       accessorKey: "client_pickup_address",
       header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Dirección de Recogida" />
+        <DataTableColumnHeader column={column} title="Pickup Address" />
       ),
       cell: ({ row }) => <div>{row.getValue("client_pickup_address")}</div>,
     },
     {
       accessorKey: "service_status",
       header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Estado del Servicio" />
+        <DataTableColumnHeader column={column} title="Service Status" />
       ),
       cell: ({ row }) => {
         const serviceStatus = row.getValue("service_status");
 
         return serviceStatus === "active" ? (
           <Badge variant="success">
-            Activo
+            Active
           </Badge>
         ) : (
           <Badge variant="destructive">
-            Inactivo
+            Inactive
           </Badge>
         )
       },
@@ -77,7 +77,7 @@ export function getActiveServiceColumns(): ColumnDef<Service>[] {
     {
       accessorKey: "created_at",
       header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Fecha de Creación" />
+        <DataTableColumnHeader column={column} title="Date of Creation" />
       ),
       cell: ({ row }) => (
         <div>{new Date(row.getValue("created_at")).toLocaleString()}</div>
@@ -112,74 +112,23 @@ export function getCompletedServiceColumns(): ColumnDef<Service>[] {
       enableHiding: false,
     },
     {
-      accessorKey: "id_service",
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="ID Servicio" />
-      ),
-      cell: ({ row }) => <div>{row.getValue("id_service")}</div>,
-    },
-    {
       accessorKey: "taxi_number",
       header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Número de Taxi" />
+        <DataTableColumnHeader column={column} title="Taxi Number" />
       ),
       cell: ({ row }) => <div>{row.getValue("taxi_number")}</div>,
     },
     {
       accessorKey: "driver_name",
       header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Nombre del Conductor" />
+        <DataTableColumnHeader column={column} title="Driver Name" />
       ),
       cell: ({ row }) => <div>{row.getValue("driver_name")}</div>,
     },
     {
-      accessorKey: "service_status",
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Estado del Servicio" />
-      ),
-      cell: ({ row }) => <div>{row.getValue("service_status")}</div>,
-    },
-    {
-      accessorKey: "client_name",
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Nombre del Cliente" />
-      ),
-      cell: ({ row }) => <div>{row.getValue("client_name")}</div>,
-    },
-    {
-      accessorKey: "client_phone",
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Teléfono del Cliente" />
-      ),
-      cell: ({ row }) => <div>{row.getValue("client_phone")}</div>,
-    },
-    {
-      accessorKey: "client_pickup_address",
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Dirección de Recogida" />
-      ),
-      cell: ({ row }) => <div>{row.getValue("client_pickup_address")}</div>,
-    },
-    {
-      accessorKey: "client_pickup_city",
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Ciudad de Recogida" />
-      ),
-      cell: ({ row }) => <div>{row.getValue("client_pickup_city")}</div>,
-    },
-    {
       accessorKey: "created_at",
       header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Fecha de Creación" />
-      ),
-      cell: ({ row }) => (
-        <div>{new Date(row.getValue("created_at")).toLocaleString()}</div>
-      ),
-    },
-    {
-      accessorKey: "created_at",
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Fecha de Creación" />
+        <DataTableColumnHeader column={column} title="Date of Creation" />
       ),
       cell: ({ row }) => (
         <div>{new Date(row.getValue("created_at")).toLocaleString()}</div>

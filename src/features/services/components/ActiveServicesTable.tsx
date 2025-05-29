@@ -28,8 +28,8 @@ const ActiveServicesTable = () => {
             toolbarProps={{
               dateFilter: {
                 columnId: 'created_at',
-                startDateLabel: 'Desde',
-                endDateLabel: 'Hasta',
+                startDateLabel: 'From',
+                endDateLabel: 'To',
               },
             }}
           />
