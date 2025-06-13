@@ -19,7 +19,9 @@ L.Icon.Default.mergeOptions({
 
 const DashboardPage = () => {
   const { open, close } = useGlobalSheet();
-  const { assignService } = useDriversSocket()
+  const { assignService, drivers: myDrivers } = useDriversSocket()
+
+  console.log("These are my drivers", myDrivers)
 
   const position = [-12.0464, -77.0428]; // Centro del mapa (Lima, Perú)
 
