@@ -3,6 +3,7 @@ import { useCallback, useEffect } from 'react';
 import useWebSocket, { ReadyState } from 'react-use-websocket';
 import {
   WebSocketEvents,
+  type GetAllConnectedDriversSuccessPayload,
   type ServicesFilteredPayload,
   type SignInErrorPayload,
   type SignInSuccessPayload,
@@ -116,7 +117,30 @@ export const useSocket = (): UseSocketReturn => {
               );
               setLoading(false);
             }
-          } else {
+          }
+          // Message GETALLCONNECTEDDRIVERS
+          else if (
+            'allUsers' in parsedMessage.data
+          ) {
+            const allConnectedDriversPayload = parsedMessage as unknown as GetAllConnectedDriversSuccessPayload
+
+            if (allConnectedDriversPayload.data?.allUsers) {
+              const mappedMessage: WebSocketMessage = {
+                action: WebSocketEvents.GETCONNECTEDDRIVERS_SUCCESS,
+                payload: allConnectedDriversPayload
+              }
+
+              setLastMessage(mappedMessage)
+              setLoading(false)
+            } else {
+              console.warn(
+                'Payload de GETALLCONNECTEDDRIVERS inválido:',
+                parsedMessage
+              );
+              setLoading(false);
+            }
+          }
+          else {
             console.warn('Payload de data inválido:', parsedMessage);
             setLoading(false);
           }

@@ -1,6 +1,7 @@
 // Eventos de autenticación
 export const WebSocketEvents = {
   GETSERVICESBYFILTER: 'admin.services',
+  GETALLCONNECTEDDRIVERS: 'admin.map',
   ASSINGSERVICE: 'admin.send.service',
   SIGNIN: 'signin',
   SIGNOUT: 'signout',
@@ -10,6 +11,7 @@ export const WebSocketEvents = {
   SIGNIN_ERROR: 'signin_error',
   GETACTIVESERVICES_SUCCESS: 'get_active_services',
   GETCOMPLETEDSERVICES_SUCCESS: 'get_completed_services',
+  GETCONNECTEDDRIVERS_SUCCESS: 'get_connected_drivers',
   USER_ONLINE: 'admin.event.online',
   USER_UPDATE_LOCATION: 'admin.event.updateLocation',
 } as const;
@@ -46,13 +48,18 @@ export interface AssingServicePayload {
   clientPickupCountry: string;
 }
 
+export interface GetAllConnectedDriversPayload {
+  token: string;
+}
+
 
 // Tipos para lo mensajes recibidos
 export type WebSocketResponse =
   SignInSuccessPayload |
   SignInErrorPayload |
   ServicesFilteredPayload |
-  UserOnlinePayload
+  UserOnlinePayload |
+  GetAllConnectedDriversPayload
 
 export interface UserOnlinePayload {
   userId: number
@@ -82,6 +89,13 @@ export interface ServicesFilteredPayload {
   data: {
     allActiveServices: Service[];
   }
+}
+
+export interface GetAllConnectedDriversSuccessPayload {
+  status: number;
+  data: {
+    allUsers: Driver[];
+  };
 }
 
 
@@ -119,4 +133,17 @@ export interface Service {
   client_pickup_zip: string;
   client_pickup_country: string;
   created_at: string;
+}
+
+export interface Driver {
+  id: number
+  taxi_number: string
+  make: string
+  model: string
+  plate: string
+  driver_name: string
+  driver_lastname: string
+  presence_status: 'online' | 'offline' | 'away';
+  latitude: number;
+  longitude: number;
 }

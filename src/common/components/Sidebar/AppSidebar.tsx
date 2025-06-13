@@ -14,7 +14,6 @@ import {
   SidebarRail,
 } from "@/common/components/ui/sidebar"
 import { Link, useLocation } from "react-router-dom"
-import { AppSidebarHeader } from "./AppSidebarHeader"
 import { Button } from "../ui/button"
 import { useAuthStore } from "@/features/auth/store"
 import { GalleryVerticalEnd } from "lucide-react"
