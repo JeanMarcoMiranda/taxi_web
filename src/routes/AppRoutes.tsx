@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import PrivateRoute from './PrivateRoute';
 import PublicRoute from './PublicRoute';
@@ -28,6 +28,10 @@ const router = createBrowserRouter([
       //     },
       //   ],
       // },
+      {
+        path: '/',
+        element: <Navigate to="/login" replace />,
+      },
       {
         path: '/login',
         element: (
