@@ -13,7 +13,7 @@ const DriverPopup = ({ driver, onAssignService, onViewDetails }: DriverPopupProp
   return (
     <div className="p-4 w-80 max-w-full space-y-4 bg-gray-50 text-gray-800 border border-gray-200 rounded-lg shadow-lg">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-semibold text-gray-800">{`${driver.driver_lastname} ${driver.driver_lastname}`}</h1>
+        <h1 className="text-lg font-semibold text-gray-800">{`${driver.driver_lastname}, ${driver.driver_name}`}</h1>
         <Badge
           variant={driver.presence_status === 'online' ? 'success' : 'secondary'}
           className={

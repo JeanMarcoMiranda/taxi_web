@@ -25,7 +25,7 @@ export interface UseDriversSocketReturn {
 
 export const useDriversSocket = (): UseDriversSocketReturn => {
   const { lastMessage } = useSocketStore();
-  const { drivers, isLoading, error, addDriver, updateDriverLocation, setDrivers, setLoading, setError, clearDrivers } =
+  const { drivers, isLoading, error, addDriver, updateDriverLocation, setDrivers, setLoading, setError, clearDrivers, updateDriverPresenceStatus } =
     useDriversStore();
   const { send, readyState } = useSocket();
   const { token } = useAuthStore();
@@ -69,11 +69,12 @@ export const useDriversSocket = (): UseDriversSocketReturn => {
         longitude: 0,
       };
 
-      // Evitar duplicados
-      if (!drivers || !drivers.some((driver) => driver.id === userId)) {
-        addDriver(newDriver);
+      const driverExists = drivers?.some(driver => driver.id === userId);
+
+      if (driverExists) {
+        updateDriverPresenceStatus(userId, 'online');
       } else {
-        console.warn(`Conductor con userId ${userId} ya existe en la lista`);
+        addDriver(newDriver);
       }
       setLoading(false);
     },
@@ -110,12 +111,24 @@ export const useDriversSocket = (): UseDriversSocketReturn => {
       }
       setLoading(false);
     },
+
+    [WebSocketEvents.ADMIN_EVENT_OFFLINE]: (payload: { userId: number }) => {
+      const { userId } = payload;
+      setLoading(true);
+      setError(null);
+      
+      if (drivers?.some(driver => driver.id === userId)) {
+        updateDriverPresenceStatus(userId, 'offline');
+      } else {
+        console.warn(`No se encontró conductor con id ${userId} para marcarlo como offline`);
+      }
+      setLoading(false);
+    },
   };
 
   // Manejar mensajes de WebSocket
   useEffect(() => {
     if (!lastMessage) return;
-
     const handler = eventHandlers[lastMessage.action];
     if (handler) {
       handler(lastMessage.payload);
@@ -150,4 +163,4 @@ export const useDriversSocket = (): UseDriversSocketReturn => {
     clearDrivers,
     assignService,
   };
-};;
+};

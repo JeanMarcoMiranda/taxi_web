@@ -5,6 +5,7 @@ export const WebSocketEvents = {
   ASSINGSERVICE: 'admin.send.service',
   SIGNIN: 'signin',
   SIGNOUT: 'signout',
+  REGISTER_CONNECTION: 'register.connection',
 
   // Responses
   SIGNIN_SUCCESS: 'signin_success',
@@ -14,6 +15,8 @@ export const WebSocketEvents = {
   GETCONNECTEDDRIVERS_SUCCESS: 'get_connected_drivers',
   USER_ONLINE: 'admin.event.online',
   USER_UPDATE_LOCATION: 'admin.event.updateLocation',
+  ADMIN_EVENT_ONLINE: 'admin.event.online',
+  ADMIN_EVENT_OFFLINE: 'admin.event.offline',
 } as const;
 
 // Tipo para las claves de WebSocketEvents
@@ -52,6 +55,9 @@ export interface GetAllConnectedDriversPayload {
   token: string;
 }
 
+export interface RegisterConnectionPayload {
+  token: string;
+}
 
 // Tipos para lo mensajes recibidos
 export type WebSocketResponse =
@@ -59,7 +65,8 @@ export type WebSocketResponse =
   SignInErrorPayload |
   ServicesFilteredPayload |
   UserOnlinePayload |
-  GetAllConnectedDriversPayload
+  GetAllConnectedDriversPayload |
+  RegisterConnectionPayload
 
 export interface UserOnlinePayload {
   userId: number

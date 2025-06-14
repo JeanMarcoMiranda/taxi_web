@@ -38,6 +38,16 @@ export const useSocket = (): UseSocketReturn => {
     getWebSocketOptions(token ?? undefined)
   );
 
+  useEffect(() => {
+    if (readyState === ReadyState.OPEN && token) {
+      console.log("✅ Enviando registro de conexión al reconectar");
+
+      sendMessage(
+        createSocketMessage(WebSocketEvents.REGISTER_CONNECTION, { token })
+      );
+    }
+  }, [readyState, token]);
+
   // Actualizar el estado global cuando llegan mensajes
   useEffect(() => {
     if (lastMessage) {
@@ -48,8 +58,21 @@ export const useSocket = (): UseSocketReturn => {
         console.log("Mensaje WebSocket recibido:", parsedMessage);
 
         if ('data' in parsedMessage && parsedMessage.status === 200) {
-          // Manage SIGNIN_SUCCESS
+          // Manage REGISTER_CONNECTION
           if (
+            typeof parsedMessage.data === "string" &&
+            parsedMessage.data === "Registered user"
+          ) {
+            const mappedMessage: WebSocketMessage = {
+              action: WebSocketEvents.REGISTER_CONNECTION,
+              payload: parsedMessage,
+            };
+            setLastMessage(mappedMessage);
+            setLoading(false);
+          }
+
+          // Manage SIGNIN_SUCCESS
+          else if (
             parsedMessage.data &&
             'token' in parsedMessage.data &&
             'user' in parsedMessage.data
@@ -144,7 +167,40 @@ export const useSocket = (): UseSocketReturn => {
             console.warn('Payload de data inválido:', parsedMessage);
             setLoading(false);
           }
-        } else if ('error' in parsedMessage && parsedMessage.status === 401) {
+        }
+        else if ('action' in parsedMessage && 'payload' in parsedMessage){
+          console.log("capturado mensajes del socket", parsedMessage);
+          if (parsedMessage.action === WebSocketEvents.USER_ONLINE) {
+            const userOnlinePayload = parsedMessage.payload as UserOnlinePayload;
+            const mappedMessage: WebSocketMessage = {
+              action: WebSocketEvents.USER_ONLINE,
+              payload: userOnlinePayload,
+            };
+            setLastMessage(mappedMessage);
+            setLoading(false);
+          }
+
+          if (parsedMessage.action === WebSocketEvents.ADMIN_EVENT_OFFLINE) {
+            const userOnlinePayload = parsedMessage.payload as UserOnlinePayload;
+            const mappedMessage: WebSocketMessage = {
+              action: WebSocketEvents.ADMIN_EVENT_OFFLINE,
+              payload: userOnlinePayload,
+            };
+            setLastMessage(mappedMessage);
+            setLoading(false);
+          }
+
+          if (parsedMessage.action === WebSocketEvents.USER_UPDATE_LOCATION) {
+            const userOnlinePayload = parsedMessage.payload as UserOnlinePayload;
+            const mappedMessage: WebSocketMessage = {
+              action: WebSocketEvents.USER_UPDATE_LOCATION,
+              payload: userOnlinePayload,
+            };
+            setLastMessage(mappedMessage);
+            setLoading(false);
+          }
+        }
+        else if ('error' in parsedMessage && parsedMessage.status === 401) {
           const errorPayload = parsedMessage as SignInErrorPayload;
           if (errorPayload.error) {
             // Mapear a WebSocketMessage para compatibilidad con el store
