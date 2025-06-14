@@ -13,7 +13,7 @@ import {
 } from '@/common/components/ui/form';
 import { Input } from '@/common/components/ui/input';
 import { Button } from '@/common/components/ui/button';
-import type { AssingServicePayload, User } from '@/core/websocket/events';
+import type { AssingServicePayload, Driver } from '@/core/websocket/events';
 
 // Validation schema using yup
 const formSchema = yup.object({
@@ -29,7 +29,7 @@ const formSchema = yup.object({
 }).required();
 
 interface AssignServiceFormProps {
-  driver: User;
+  driver: Driver;
   onCancel: () => void;
   onAssignService: (payload: Omit<AssingServicePayload, 'token'>) => void;
 }
@@ -37,6 +37,8 @@ interface AssignServiceFormProps {
 const AssignServiceForm = ({ driver, onCancel, onAssignService }: AssignServiceFormProps) => {
   const { close } = useGlobalSheet();
   const [isLoading, setIsLoading] = useState(false);
+
+  console.log("this is the driver pased", driver)
 
   // Initialize form with react-hook-form
   const form = useForm({
@@ -58,7 +60,7 @@ const AssignServiceForm = ({ driver, onCancel, onAssignService }: AssignServiceF
     try {
       console.log('Submitting service assignment:', {
         ...data,
-        driverName: `${driver.name} ${driver.lastname}`,
+        driverName: `${driver.driver_lastname} ${driver.driver_lastname}`,
       });
       // Usar la función assignService del hook
       onAssignService(data);

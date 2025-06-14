@@ -1,9 +1,9 @@
 import { Badge } from "@/common/components/ui/badge";
 import { Button } from "@/common/components/ui/button";
-import type { User } from "@/core/websocket/events";
+import type { Driver } from "@/core/websocket/events";
 
 interface DriverPopupProps {
-  driver: User,
+  driver: Driver,
   onAssignService: (driver: any) => void;
   onViewDetails: (driver: any) => void;
 }
@@ -13,22 +13,22 @@ const DriverPopup = ({ driver, onAssignService, onViewDetails }: DriverPopupProp
   return (
     <div className="p-4 w-80 max-w-full space-y-4 bg-gray-50 text-gray-800 border border-gray-200 rounded-lg shadow-lg">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-semibold text-gray-800">{driver.name}</h1>
+        <h1 className="text-lg font-semibold text-gray-800">{`${driver.driver_lastname} ${driver.driver_lastname}`}</h1>
         <Badge
-          variant={driver.account_status === 'active' ? 'success' : 'secondary'}
+          variant={driver.presence_status === 'online' ? 'success' : 'secondary'}
           className={
-            driver.account_status === 'active'
+            driver.presence_status === 'online'
               ? 'bg-green-100 text-green-800'
               : 'bg-gray-200 text-gray-600'
           }
         >
-          {driver.account_status}
+          {driver.presence_status}
         </Badge>
       </div>
       <div className="grid gap-2 text-sm text-gray-600">
         <div className="flex justify-between">
           <span>Number:</span>
-          <span className="font-medium text-gray-800">{driver.number}</span>
+          <span className="font-medium text-gray-800">{driver.taxi_number}</span>
         </div>
         <div className="flex justify-between">
           <span>Total active time:</span>
