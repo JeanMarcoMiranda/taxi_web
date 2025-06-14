@@ -1,6 +1,6 @@
 import type React from "react";
-import { useSheetStore } from "./store";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "../ui/sheet";
+import { useSheetStore } from "./store";
 
 
 export const GlobalSheet: React.FC = () => {
