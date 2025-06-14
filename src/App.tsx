@@ -1,6 +1,6 @@
 import AppRoutes from './routes/AppRoutes'
 import { useSocket } from './core/websocket';
-import { GlobalSheet } from './common/components/GlobalSheet/GlobalSheet';
+import { GlobalSheet } from './common/components/globalSheet/GlobalSheet';
 
 function App() {
 
