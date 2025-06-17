@@ -1,5 +1,5 @@
 // src/core/websocket/useSocket.ts
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import useWebSocket, { ReadyState } from 'react-use-websocket';
 import {
   WebSocketEvents,
@@ -33,9 +33,12 @@ export const useSocket = (): UseSocketReturn => {
     connected
   } = useSocketStore();
 
+  const options = useMemo(() => getWebSocketOptions(), []);
+
   const { sendMessage, lastMessage, readyState } = useWebSocket(
     WS_URL,
-    getWebSocketOptions(token ?? undefined)
+    // getWebSocketOptions(token ?? undefined)
+    options
   );
 
   useEffect(() => {
@@ -168,7 +171,7 @@ export const useSocket = (): UseSocketReturn => {
             setLoading(false);
           }
         }
-        else if ('action' in parsedMessage && 'payload' in parsedMessage){
+        else if ('action' in parsedMessage && 'payload' in parsedMessage) {
           console.log("capturado mensajes del socket", parsedMessage);
           if (parsedMessage.action === WebSocketEvents.USER_ONLINE) {
             const userOnlinePayload = parsedMessage.payload as UserOnlinePayload;

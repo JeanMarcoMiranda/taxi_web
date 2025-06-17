@@ -5,13 +5,13 @@ import type { WebSocketEventType, WebSocketMessage } from './events';
 export const WS_URL = import.meta.env.VITE_APP_WEBSOCKET_URL || 'wss://tu-backend.com/ws';
 
 // Opciones tipadas para WebSocket
-export const getWebSocketOptions = (token?: string): Options => ({
+export const getWebSocketOptions = (): Options => ({
   onOpen: () => console.log('WebSocket conectado'),
   onClose: () => console.log('WebSocket desconectado'),
-  shouldReconnect: (closeEvent) => true,
+  shouldReconnect: () => true,
   reconnectAttempts: 10,
   reconnectInterval: 3000,
-  queryParams: token ? { token } : {},
+  queryParams: {},
   share: true, // Importante: permite compartir la conexión
 });
 

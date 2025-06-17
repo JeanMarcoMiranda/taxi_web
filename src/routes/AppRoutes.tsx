@@ -76,6 +76,14 @@ const router = createBrowserRouter([
               </Suspense>
             ),
           },
+          {
+            path: '/prueba',
+            element: (
+              <div>
+                Buenas
+              </div>
+            )
+          },
         ],
       },
     ],

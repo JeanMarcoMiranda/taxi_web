@@ -9,11 +9,11 @@ import {
   type GetAllConnectedDriversSuccessPayload,
   type GetAllConnectedDriversPayload,
 } from '@/core/websocket/events';
-import { useSocket } from '@/core/websocket/useSocket';
 import { useSocketStore } from '@/core/websocket/store';
 import { useDriversStore } from '../store';
 import { useAuthStore } from '@/features/auth/store';
 import { ReadyState } from 'react-use-websocket';
+import { useSocketContext } from '@/core/websocket/SocketContext';
 
 export interface UseDriversSocketReturn {
   drivers: Driver[] | null;
@@ -27,7 +27,7 @@ export const useDriversSocket = (): UseDriversSocketReturn => {
   const { lastMessage } = useSocketStore();
   const { drivers, isLoading, error, addDriver, updateDriverLocation, setDrivers, setLoading, setError, clearDrivers, updateDriverPresenceStatus } =
     useDriversStore();
-  const { send, readyState } = useSocket();
+  const { send, readyState } = useSocketContext();
   const { token } = useAuthStore();
   const hasRequestedDrivers = useRef(false); // Controlar si GETALLCONNECTEDDRIVERS ya se envió
 
@@ -116,7 +116,7 @@ export const useDriversSocket = (): UseDriversSocketReturn => {
       const { userId } = payload;
       setLoading(true);
       setError(null);
-      
+
       if (drivers?.some(driver => driver.id === userId)) {
         updateDriverPresenceStatus(userId, 'offline');
       } else {

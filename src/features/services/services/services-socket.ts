@@ -1,5 +1,4 @@
 import { useCallback, useEffect } from 'react';
-import { useSocket } from '@/core/websocket/useSocket';
 import {
   WebSocketEvents,
   type GetServicesByFilterPayload,
@@ -10,6 +9,7 @@ import {
 import { useSocketStore } from '@/core/websocket/store';
 import { useAuthStore } from '@/features/auth/store';
 import { useServicesStore } from '../store';
+import { useSocketContext } from '@/core/websocket/SocketContext';
 
 export interface UseServicesSocketReturn {
   fetchServices: (filter: GetServicesByFilterPayload['filter']) => void;
@@ -20,7 +20,7 @@ export interface UseServicesSocketReturn {
 }
 
 export const useServicesSocket = (): UseServicesSocketReturn => {
-  const { send, readyState } = useSocket();
+  const { send, readyState } = useSocketContext();
   const { token, logout } = useAuthStore();
   const { lastMessage } = useSocketStore();
   const { setServices, setLoading, setError, services, isLoading, error, clearServices } =

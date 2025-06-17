@@ -1,6 +1,5 @@
 // src/features/auth/services/auth-socket.ts
 import { useCallback, useEffect } from 'react';
-import { useSocket } from '@/core/websocket/useSocket';
 import {
   WebSocketEvents,
   type SignInPayload,
@@ -10,6 +9,7 @@ import {
 import { useAuthStore } from '../store';
 import { useSocketStore } from '@/core/websocket/store';
 import { useNavigate } from 'react-router-dom';
+import { useSocketContext } from '@/core/websocket/SocketContext';
 
 export interface UseAuthSocketReturn {
   login: (login: string, password: string) => void;
@@ -19,7 +19,7 @@ export interface UseAuthSocketReturn {
 }
 
 export const useAuthSocket = (): UseAuthSocketReturn => {
-  const { send, readyState } = useSocket();
+  const { send, readyState } = useSocketContext();
   const { setUser, setToken, setError, setLoading, error, isLoading, logout: authLogout } =
     useAuthStore();
   const { lastMessage } = useSocketStore();
