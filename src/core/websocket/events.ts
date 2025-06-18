@@ -66,6 +66,12 @@ export interface GetDriverDetailsPayload {
   token: string;
 }
 
+export interface CancelServicePayload {
+  userId: number
+  service: number
+  token: string
+}
+
 // Tipos para lo mensajes recibidos
 export type WebSocketResponse =
   SignInSuccessPayload |
@@ -114,11 +120,7 @@ export interface GetAllConnectedDriversSuccessPayload {
 
 export interface GetDriverDetailsSuccessPayload {
   status: number,
-  data: {
-    userDetails: DriverDetail;
-    totalConnectionTime: string;
-    totalService: number
-  }
+  data: DriverDetailAndConnectionInfo
 }
 
 export interface DriverDetail {
@@ -138,6 +140,12 @@ export interface DriverDetail {
   client_pickup_zip?: string;
   client_pickup_country: string;
   created_at?: string
+}
+
+export interface DriverDetailAndConnectionInfo {
+  userDetails: DriverDetail;
+  totalConnectionTime: string;
+  totalServices: number
 }
 
 

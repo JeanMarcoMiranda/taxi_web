@@ -10,7 +10,7 @@ import {
   type GetAllConnectedDriversPayload,
   type GetDriverDetailsSuccessPayload,
   type GetDriverDetailsPayload,
-  type DriverDetail,
+  type DriverDetailAndConnectionInfo,
 } from '@/core/websocket/events';
 import { useSocketStore } from '@/core/websocket/store';
 import { useDriversStore } from '../store';
@@ -20,7 +20,7 @@ import { useSocketContext } from '@/core/websocket/SocketContext';
 
 export interface UseDriversSocketReturn {
   drivers: Driver[] | null;
-  driverDetails: DriverDetail | null;
+  driverDetails: DriverDetailAndConnectionInfo | null;
   isLoading: boolean;
   isDetailsLoading: boolean;
   error: string | null;
@@ -151,7 +151,7 @@ export const useDriversSocket = (): UseDriversSocketReturn => {
       setError(null);
 
       if (payload.status === 200 && payload.data?.userDetails) {
-        setDriverDetails(payload.data.userDetails);
+        setDriverDetails(payload.data);
       } else {
         setError('Error al obtener detalles del conductor: Payload inválido');
       }

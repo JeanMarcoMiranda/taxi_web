@@ -8,12 +8,15 @@ import {
   MapPin,
   Settings,
   UserCheck,
-  Clock
+  Clock,
+  Activity,
+  Hash,
+  Timer
 } from "lucide-react";
-import type { DriverDetail } from "@/core/websocket";
+import type { DriverDetailAndConnectionInfo } from "@/core/websocket";
 
 interface DriverDetailCardProps {
-  data: DriverDetail | null;
+  data: DriverDetailAndConnectionInfo | null;
   loading: boolean;
 }
 
@@ -22,8 +25,17 @@ export function DriverDetailCard({ data, loading }: DriverDetailCardProps) {
     return <LoadingSkeleton />;
   }
 
-  // const isOnline = data?.presence_status?.toLowerCase() === 'online';
-  const hasActiveService = data?.service_status && data?.service_status !== '-';
+  // Extraer los datos del driver y la información de conexión
+  const driverData = data?.userDetails;
+  const connectionInfo = {
+    totalConnectionTime: data?.totalConnectionTime,
+    totalService: data?.totalServices
+  };
+
+  console.log("connection info", connectionInfo)
+
+  // const isOnline = driverData?.presence_status?.toLowerCase() === 'online';
+  const hasActiveService = driverData?.service_status && driverData?.service_status !== '-';
 
   return (
     <Card className="w-full max-w-md shadow-sm hover:shadow-md transition-shadow duration-200 border-0 bg-gradient-to-br from-white to-gray-50/50">
@@ -35,23 +47,41 @@ export function DriverDetailCard({ data, loading }: DriverDetailCardProps) {
             </div>
             <div>
               <h3 className="font-semibold text-base text-gray-900">
-                Taxi #{data?.taxi_number}
+                Taxi #{driverData?.taxi_number}
               </h3>
-              <p className="text-xs text-gray-500">{data?.plate}</p>
+              <p className="text-xs text-gray-500">{driverData?.plate}</p>
             </div>
           </div>
-          <PresenceStatusBadge status={data?.presence_status} />
+          <PresenceStatusBadge status={driverData?.presence_status} />
         </div>
       </CardHeader>
 
       <CardContent className="space-y-4 p-4 pt-0">
+        {/* Connection Statistics */}
+        <InfoSection
+          title="Statistics"
+          icon={<Activity className="h-3.5 w-3.5" />}
+          items={[
+            {
+              label: "Connection Time",
+              value: connectionInfo.totalConnectionTime,
+              icon: <Timer className="h-3 w-3" />
+            },
+            {
+              label: "Total Services",
+              value: connectionInfo.totalService?.toString(),
+              icon: <Hash className="h-3 w-3" />
+            },
+          ]}
+        />
+
         {/* Vehicle Information */}
         <InfoSection
           title="Vehicle"
           icon={<Settings className="h-3.5 w-3.5" />}
           items={[
-            { label: "Make", value: data?.make },
-            { label: "Model", value: data?.model },
+            { label: "Make", value: driverData?.make },
+            { label: "Model", value: driverData?.model },
           ]}
         />
 
@@ -62,18 +92,18 @@ export function DriverDetailCard({ data, loading }: DriverDetailCardProps) {
           items={[
             {
               label: "Name",
-              value: `${data?.driver_name || ''} ${data?.driver_lastname || ''}`.trim()
+              value: `${driverData?.driver_name || ''} ${driverData?.driver_lastname || ''}`.trim()
             },
             {
               label: "Status",
-              value: data?.service_status,
+              value: driverData?.service_status,
               badge: hasActiveService ? 'active' : undefined
             },
           ]}
         />
 
         {/* Client Information */}
-        {(data?.client_name || data?.client_phone || data?.client_pickup_address) && (
+        {(driverData?.client_name || driverData?.client_phone || driverData?.client_pickup_address) && (
           <InfoSection
             title="Current Service"
             icon={<UserCheck className="h-3.5 w-3.5" />}
@@ -81,36 +111,36 @@ export function DriverDetailCard({ data, loading }: DriverDetailCardProps) {
             items={[
               {
                 label: "Client",
-                value: data?.client_name,
+                value: driverData?.client_name,
                 icon: <User className="h-3 w-3" />
               },
               {
                 label: "Contact",
-                value: data?.client_phone,
+                value: driverData?.client_phone,
                 icon: <Phone className="h-3 w-3" />
               },
               {
                 label: "Pickup",
-                value: data?.client_pickup_address,
+                value: driverData?.client_pickup_address,
                 icon: <MapPin className="h-3 w-3" />
               },
               {
                 label: "Location",
-                value: data?.client_pickup_city && data?.client_pickup_country
-                  ? `${data.client_pickup_city}, ${data.client_pickup_country}`
+                value: driverData?.client_pickup_city && driverData?.client_pickup_country
+                  ? `${driverData.client_pickup_city}, ${driverData.client_pickup_country}`
                   : undefined
               },
-              { label: "ZIP", value: data?.client_pickup_zip },
+              { label: "ZIP", value: driverData?.client_pickup_zip },
             ].filter(item => item.value)}
           />
         )}
 
         {/* Timestamp */}
-        {data?.created_at && (
+        {driverData?.created_at && (
           <div className="pt-2 border-t border-gray-100">
             <div className="flex items-center gap-2 text-xs text-gray-500">
               <Clock className="h-3 w-3" />
-              <span>Created: {formatDate(data.created_at)}</span>
+              <span>Created: {formatDate(driverData.created_at)}</span>
             </div>
           </div>
         )}

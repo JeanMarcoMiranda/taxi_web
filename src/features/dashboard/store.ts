@@ -1,10 +1,13 @@
-import type { Driver, DriverDetail } from "@/core/websocket";
+import type {
+  Driver,
+  DriverDetailAndConnectionInfo
+} from "@/core/websocket";
 import { create } from "zustand";
 
 interface DriversState {
   drivers: Driver[] | null;
   isLoading: boolean;
-  driverDetails: DriverDetail | null;
+  driverDetails: DriverDetailAndConnectionInfo | null;
   isDetailsLoading: boolean;
   error: string | null;
 
@@ -12,7 +15,7 @@ interface DriversState {
   addDriver: (driver: Driver) => void;
   updateDriverLocation: (userId: number, latitude: number, longitude: number) => void;
   setDrivers: (drivers: Driver[]) => void;
-  setDriverDetails: (details: DriverDetail) => void;
+  setDriverDetails: (details: DriverDetailAndConnectionInfo) => void;
   clearDriverDetails: () => void;
   setDetailsLoading: (isLoading: boolean) => void;
   setLoading: (isLoading: boolean) => void;

@@ -17,6 +17,7 @@ export interface UseServicesSocketReturn {
   isLoading: boolean;
   error: string | null;
   clearServices: () => void;
+  cancelService: (service: Service) => void;
 }
 
 export const useServicesSocket = (): UseServicesSocketReturn => {
@@ -44,6 +45,13 @@ export const useServicesSocket = (): UseServicesSocketReturn => {
     },
     [send, readyState, token, setLoading, setError]
   );
+
+  const cancelService = useCallback(
+    (service: Service): void => {
+      console.log(service)
+    },
+    [send, readyState, token, setLoading, setError]
+  )
 
   // Manejar respuestas de servicios
   useEffect(() => {
@@ -77,5 +85,6 @@ export const useServicesSocket = (): UseServicesSocketReturn => {
     isLoading,
     error,
     clearServices,
+    cancelService
   };
 };

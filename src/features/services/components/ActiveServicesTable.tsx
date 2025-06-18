@@ -6,7 +6,7 @@ import type { Service } from '@/core/websocket'
 import { dialogHelpers } from '@/common/components/GlobalDialog/GlobalDialog'
 
 const ActiveServicesTable = () => {
-  const { fetchServices, services, isLoading, error } = useServicesSocket()
+  const { fetchServices, cancelService, services, isLoading, error } = useServicesSocket()
 
   useEffect(() => {
     fetchServices('active');
