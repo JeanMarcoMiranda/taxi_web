@@ -65,9 +65,10 @@ const DashboardPage = () => {
 
     openDialog({
       title: "Driver Details",
+      variant: "info",
+      size: "md",
+      showActions: false,
       description: "Here we show the user and its card details also the data of the current service",
-      confirmText: "Sí, eliminar",
-      cancelText: "Cancelar",
       onConfirm: () => console.log("Eliminado"),
       content: <DriverDetailCard data={driverDetails} loading={isDetailsLoading} />
     })
