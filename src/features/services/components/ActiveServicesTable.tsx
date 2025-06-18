@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { getActiveServiceColumns } from './columns'
 import { DataTable } from '@/common/components/DataTable/data-table'
 import { useServicesSocket } from '../services/services-socket'
+import type { Service } from '@/core/websocket'
+import { dialogHelpers } from '@/common/components/GlobalDialog/GlobalDialog'
 
 const ActiveServicesTable = () => {
   const { fetchServices, services, isLoading, error } = useServicesSocket()
@@ -10,9 +12,16 @@ const ActiveServicesTable = () => {
     fetchServices('active');
   }, [fetchServices]);
 
+  const handleCancelService = (service: Service) => {
+    dialogHelpers.delete({
+      title: "Cancel Service",
+      description: "Are you sure you want to cancel this service?",
+      onConfirm: () => cancelService(service)
+    })
+  }
 
   // getActiveServiceColumns is a function that returns the columns for the table
-  const columns = getActiveServiceColumns()
+  const columns = getActiveServiceColumns(handleCancelService)
 
   if (error) {
     return <div>Error: {error}</div>

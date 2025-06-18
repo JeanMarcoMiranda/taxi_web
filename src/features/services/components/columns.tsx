@@ -5,12 +5,9 @@ import { Checkbox } from "@/common/components/ui/checkbox";
 import { Badge } from "@/common/components/ui/badge";
 import { DataTableRowActions } from "@/common/components/DataTable/data-table-row-actions";
 
-/**
- * Genera la definición de columnas para la tabla de servicios.
- * @param openEditModal Función para abrir el modal de edición de un servicio.
- * @param openDeleteModal Función para abrir el modal de eliminación de un servicio.
- */
-export function getActiveServiceColumns(): ColumnDef<Service>[] {
+export function getActiveServiceColumns(
+  onCancelService: (service: Service) => void
+): ColumnDef<Service>[] {
   return [
     {
       id: "select",
@@ -93,7 +90,9 @@ export function getActiveServiceColumns(): ColumnDef<Service>[] {
           customActions={[
             {
               label: "Cancel service",
-              onClick: () => { }
+              onClick: () => {
+                onCancelService(row.original)
+              }
             }
           ]}
         />
