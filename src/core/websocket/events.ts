@@ -2,6 +2,7 @@
 export const WebSocketEvents = {
   GETSERVICESBYFILTER: 'admin.services',
   GETALLCONNECTEDDRIVERS: 'admin.map',
+  GETDRIVERDETAILS: 'admin.user.details',
   ASSINGSERVICE: 'admin.send.service',
   SIGNIN: 'signin',
   SIGNOUT: 'signout',
@@ -12,6 +13,7 @@ export const WebSocketEvents = {
   SIGNIN_ERROR: 'signin_error',
   GETACTIVESERVICES_SUCCESS: 'get_active_services',
   GETCOMPLETEDSERVICES_SUCCESS: 'get_completed_services',
+  GETDRIVERDETAILS_SUCCESS: 'get_driver_details',
   GETCONNECTEDDRIVERS_SUCCESS: 'get_connected_drivers',
   USER_ONLINE: 'admin.event.online',
   USER_UPDATE_LOCATION: 'admin.event.updateLocation',
@@ -59,6 +61,11 @@ export interface RegisterConnectionPayload {
   token: string;
 }
 
+export interface GetDriverDetailsPayload {
+  userId: number;
+  token: string;
+}
+
 // Tipos para lo mensajes recibidos
 export type WebSocketResponse =
   SignInSuccessPayload |
@@ -103,6 +110,34 @@ export interface GetAllConnectedDriversSuccessPayload {
   data: {
     allUsers: Driver[];
   };
+}
+
+export interface GetDriverDetailsSuccessPayload {
+  status: number,
+  data: {
+    userDetails: DriverDetail;
+    totalConnectionTime: string;
+    totalService: number
+  }
+}
+
+export interface DriverDetail {
+  id_service: number | null;
+  taxi_number: string;
+  make: string;
+  model: string;
+  plate: string;
+  driver_name: string;
+  driver_lastname: string;
+  presence_status: string;
+  service_status?: string;
+  client_name?: string;
+  client_phone?: string;
+  client_pickup_address?: string;
+  client_pickup_city?: string;
+  client_pickup_zip?: string;
+  client_pickup_country: string;
+  created_at?: string
 }
 
 

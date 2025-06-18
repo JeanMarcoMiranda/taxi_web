@@ -4,6 +4,7 @@ import useWebSocket, { ReadyState } from 'react-use-websocket';
 import {
   WebSocketEvents,
   type GetAllConnectedDriversSuccessPayload,
+  type GetDriverDetailsSuccessPayload,
   type ServicesFilteredPayload,
   type SignInErrorPayload,
   type SignInSuccessPayload,
@@ -95,6 +96,21 @@ export const useSocket = (): UseSocketReturn => {
               console.warn('Payload de SIGNIN_SUCCESS inválido:', parsedMessage);
               setLoading(false);
             }
+          }
+
+          else if (
+            parsedMessage.data &&
+            'userDetails' in parsedMessage.data
+          ) {
+            const driverDetailsPayload = parsedMessage as unknown as GetDriverDetailsSuccessPayload
+
+            const mappedMessage: WebSocketMessage = {
+              action: WebSocketEvents.GETDRIVERDETAILS_SUCCESS,
+              payload: driverDetailsPayload
+            }
+
+            setLastMessage(mappedMessage)
+            setLoading(false)
           }
           // Manage USERONLINE
           else if (parsedMessage.data && 'userId' in parsedMessage) {

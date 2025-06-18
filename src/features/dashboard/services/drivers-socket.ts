@@ -8,6 +8,9 @@ import {
   type AssingServicePayload,
   type GetAllConnectedDriversSuccessPayload,
   type GetAllConnectedDriversPayload,
+  type GetDriverDetailsSuccessPayload,
+  type GetDriverDetailsPayload,
+  type DriverDetail,
 } from '@/core/websocket/events';
 import { useSocketStore } from '@/core/websocket/store';
 import { useDriversStore } from '../store';
@@ -17,16 +20,34 @@ import { useSocketContext } from '@/core/websocket/SocketContext';
 
 export interface UseDriversSocketReturn {
   drivers: Driver[] | null;
+  driverDetails: DriverDetail | null;
   isLoading: boolean;
+  isDetailsLoading: boolean;
   error: string | null;
   clearDrivers: () => void;
   assignService: (payload: Omit<AssingServicePayload, 'token'>) => void;
+  getDriverDetails: (userId: number) => void;
 }
 
 export const useDriversSocket = (): UseDriversSocketReturn => {
   const { lastMessage } = useSocketStore();
-  const { drivers, isLoading, error, addDriver, updateDriverLocation, setDrivers, setLoading, setError, clearDrivers, updateDriverPresenceStatus } =
-    useDriversStore();
+  const {
+    drivers,
+    driverDetails,
+    isLoading,
+    isDetailsLoading,
+    error,
+    addDriver,
+    updateDriverLocation,
+    setDrivers,
+    setDriverDetails,
+    clearDriverDetails,
+    setLoading,
+    setDetailsLoading,
+    setError,
+    clearDrivers,
+    updateDriverPresenceStatus,
+  } = useDriversStore();
   const { send, readyState } = useSocketContext();
   const { token } = useAuthStore();
   const hasRequestedDrivers = useRef(false); // Controlar si GETALLCONNECTEDDRIVERS ya se envió
@@ -124,6 +145,18 @@ export const useDriversSocket = (): UseDriversSocketReturn => {
       }
       setLoading(false);
     },
+
+    [WebSocketEvents.GETDRIVERDETAILS_SUCCESS]: (payload: GetDriverDetailsSuccessPayload) => {
+      setDetailsLoading(true);
+      setError(null);
+
+      if (payload.status === 200 && payload.data?.userDetails) {
+        setDriverDetails(payload.data.userDetails);
+      } else {
+        setError('Error al obtener detalles del conductor: Payload inválido');
+      }
+      setDetailsLoading(false);
+    },
   };
 
   // Manejar mensajes de WebSocket
@@ -156,10 +189,33 @@ export const useDriversSocket = (): UseDriversSocketReturn => {
     [send, readyState, token]
   );
 
+  // Enviar mensaje para obtener detalles de un conductor
+  const getDriverDetails = useCallback(
+    (userId: number): void => {
+      if (readyState !== ReadyState.OPEN) {
+        setError('No se puede obtener detalles del conductor: WebSocket no está conectado');
+        return;
+      }
+      if (!token) {
+        setError('No se puede obtener detalles del conductor: Token no disponible');
+        return;
+      }
+      setDetailsLoading(true);
+      setError(null);
+      clearDriverDetails(); // Clear previous details
+      const payload: GetDriverDetailsPayload = { userId, token };
+      send(WebSocketEvents.GETDRIVERDETAILS, payload);
+    },
+    [send, readyState, token, clearDriverDetails]
+  );
+
   return {
     drivers,
+    driverDetails,
     isLoading,
+    isDetailsLoading,
     error,
+    getDriverDetails,
     clearDrivers,
     assignService,
   };
