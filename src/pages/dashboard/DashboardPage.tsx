@@ -8,7 +8,6 @@ import DriverPopup from "@/features/dashboard/components/DriverPopup";
 import { useDriversSocket } from "@/features/dashboard/services/drivers-socket";
 
 // Corrige el problema del ícono del marcador en React Leaflet
-delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl:
     "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",

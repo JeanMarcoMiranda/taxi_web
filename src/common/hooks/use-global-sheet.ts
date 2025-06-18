@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useSheetStore } from '../components/globalSheet/store';
+import { useSheetStore } from '../components/GlobalSheet/store';
 
 export const useGlobalSheet = () => {
   const { openSheet, closeSheet } = useSheetStore();
