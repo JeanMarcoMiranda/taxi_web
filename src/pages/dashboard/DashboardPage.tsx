@@ -6,6 +6,8 @@ import AssignServiceForm from "@/features/dashboard/components/AssignServiceForm
 import type { Driver } from "@/core/websocket/events";
 import DriverPopup from "@/features/dashboard/components/DriverPopup";
 import { useDriversSocket } from "@/features/dashboard/services/drivers-socket";
+import { useDialogStore } from "@/common/components/GlobalDialog/store";
+import { DriverDetailCard } from "@/features/dashboard/components/DriverDetailCard";
 
 // Corrige el problema del ícono del marcador en React Leaflet
 L.Icon.Default.mergeOptions({
@@ -36,7 +38,8 @@ const defaultIcon = new L.Icon({
 
 const DashboardPage = () => {
   const { open, close } = useGlobalSheet();
-  const { drivers, isLoading, error, assignService } = useDriversSocket();
+  const { drivers, isLoading, error, assignService, getDriverDetails, driverDetails, isDetailsLoading } = useDriversSocket();
+  const { openDialog } = useDialogStore()
 
   const position: [number, number] = [-12.0464, -77.0428]; // Centro del mapa (Lima, Perú)
 
@@ -58,6 +61,16 @@ const DashboardPage = () => {
 
   const handleViewDetails = (driver: Driver) => {
     console.log(`Viewing details for driver: ${driver.driver_name}`);
+    getDriverDetails(driver.id)
+
+    openDialog({
+      title: "Driver Details",
+      description: "Here we show the user and its card details also the data of the current service",
+      confirmText: "Sí, eliminar",
+      cancelText: "Cancelar",
+      onConfirm: () => console.log("Eliminado"),
+      content: <DriverDetailCard data={driverDetails} loading={isDetailsLoading} />
+    })
   };
 
   return (
