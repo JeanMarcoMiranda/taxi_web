@@ -200,6 +200,7 @@ export const useDriversSocket = (): UseDriversSocketReturn => {
         setError('No se puede obtener detalles del conductor: Token no disponible');
         return;
       }
+      console.log("here")
       setDetailsLoading(true);
       setError(null);
       clearDriverDetails(); // Clear previous details

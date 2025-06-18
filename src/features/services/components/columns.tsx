@@ -3,6 +3,7 @@ import { DataTableColumnHeader } from "@/common/components/DataTable/data-table-
 import type { Service } from "@/core/websocket/events";
 import { Checkbox } from "@/common/components/ui/checkbox";
 import { Badge } from "@/common/components/ui/badge";
+import { DataTableRowActions } from "@/common/components/DataTable/data-table-row-actions";
 
 /**
  * Genera la definición de columnas para la tabla de servicios.
@@ -84,6 +85,20 @@ export function getActiveServiceColumns(): ColumnDef<Service>[] {
       ),
       filterFn: "dateRange",
     },
+    {
+      id: "actions",
+      cell: ({ row }) => (
+        <DataTableRowActions
+          showDefaultActions={false}
+          customActions={[
+            {
+              label: "Cancel service",
+              onClick: () => { }
+            }
+          ]}
+        />
+      )
+    }
   ];
 }
 

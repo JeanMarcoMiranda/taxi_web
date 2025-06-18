@@ -8,6 +8,7 @@ import DriverPopup from "@/features/dashboard/components/DriverPopup";
 import { useDriversSocket } from "@/features/dashboard/services/drivers-socket";
 import { useDialogStore } from "@/common/components/GlobalDialog/store";
 import { DriverDetailCard } from "@/features/dashboard/components/DriverDetailCard";
+import { useEffect, useState } from "react";
 
 // Corrige el problema del ícono del marcador en React Leaflet
 L.Icon.Default.mergeOptions({
@@ -60,19 +61,25 @@ const DashboardPage = () => {
   };
 
   const handleViewDetails = (driver: Driver) => {
-    console.log(`Viewing details for driver: ${driver.driver_name}`);
-    getDriverDetails(driver.id)
-
-    openDialog({
-      title: "Driver Details",
-      variant: "info",
-      size: "md",
-      showActions: false,
-      description: "Here we show the user and its card details also the data of the current service",
-      onConfirm: () => console.log("Eliminado"),
-      content: <DriverDetailCard data={driverDetails} loading={isDetailsLoading} />
-    })
+    getDriverDetails(driver.id);
   };
+
+  useEffect(() => {
+    if (driverDetails) {
+      openDialog({
+        title: "Driver Details",
+        variant: "info",
+        size: "md",
+        showActions: false,
+        description:
+          "Here we show the user and its card details also the data of the current service",
+        onConfirm: () => console.log("Eliminado"),
+        content: (
+          <DriverDetailCard data={driverDetails} loading={isDetailsLoading} />
+        ),
+      });
+    }
+  }, [driverDetails, isDetailsLoading, openDialog]);
 
   return (
     <div
