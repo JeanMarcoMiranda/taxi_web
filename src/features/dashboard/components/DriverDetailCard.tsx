@@ -32,8 +32,6 @@ export function DriverDetailCard({ data, loading }: DriverDetailCardProps) {
     totalService: data?.totalServices
   };
 
-  console.log("connection info", connectionInfo)
-
   // const isOnline = driverData?.presence_status?.toLowerCase() === 'online';
   const hasActiveService = driverData?.service_status && driverData?.service_status !== '-';
 

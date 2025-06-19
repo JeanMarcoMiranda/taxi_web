@@ -4,6 +4,7 @@ export const WebSocketEvents = {
   GETALLCONNECTEDDRIVERS: 'admin.map',
   GETDRIVERDETAILS: 'admin.user.details',
   ASSINGSERVICE: 'admin.send.service',
+  CANCELSERVICE: 'admin.cancel.service',
   SIGNIN: 'signin',
   SIGNOUT: 'signout',
   REGISTER_CONNECTION: 'register.connection',
@@ -17,6 +18,7 @@ export const WebSocketEvents = {
   GETCONNECTEDDRIVERS_SUCCESS: 'get_connected_drivers',
   USER_ONLINE: 'admin.event.online',
   USER_UPDATE_LOCATION: 'admin.event.updateLocation',
+  CANCEL_SERVICE_SUCCESS: 'cancel_service',
   ADMIN_EVENT_ONLINE: 'admin.event.online',
   ADMIN_EVENT_OFFLINE: 'admin.event.offline',
 } as const;
@@ -68,7 +70,7 @@ export interface GetDriverDetailsPayload {
 
 export interface CancelServicePayload {
   userId: number
-  service: number
+  serviceId: number
   token: string
 }
 
@@ -79,7 +81,8 @@ export type WebSocketResponse =
   ServicesFilteredPayload |
   UserOnlinePayload |
   GetAllConnectedDriversPayload |
-  RegisterConnectionPayload
+  RegisterConnectionPayload |
+  CancelServiceSuccessPayload
 
 export interface UserOnlinePayload {
   userId: number
@@ -97,6 +100,13 @@ export interface SignInSuccessPayload {
     token: string;
     user: User;
   };
+}
+
+export interface CancelServiceSuccessPayload {
+  status: number;
+  data: {
+    message: string
+  }
 }
 
 export interface SignInErrorPayload {
@@ -171,6 +181,7 @@ export interface User {
 }
 
 export interface Service {
+  id_user: number;
   id_service: number;
   taxi_number: string;
   driver_name: string;

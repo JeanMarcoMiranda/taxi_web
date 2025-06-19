@@ -25,6 +25,7 @@ export interface UseDriversSocketReturn {
   isDetailsLoading: boolean;
   error: string | null;
   clearDrivers: () => void;
+  clearDriverDetails: () => void;
   assignService: (payload: Omit<AssingServicePayload, 'token'>) => void;
   getDriverDetails: (userId: number) => void;
 }
@@ -218,6 +219,7 @@ export const useDriversSocket = (): UseDriversSocketReturn => {
     error,
     getDriverDetails,
     clearDrivers,
+    clearDriverDetails,
     assignService,
   };
 };

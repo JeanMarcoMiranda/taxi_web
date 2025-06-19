@@ -39,7 +39,7 @@ const defaultIcon = new L.Icon({
 
 const DashboardPage = () => {
   const { open, close } = useGlobalSheet();
-  const { drivers, isLoading, error, assignService, getDriverDetails, driverDetails, isDetailsLoading } = useDriversSocket();
+  const { drivers, isLoading, error, assignService, getDriverDetails, driverDetails, isDetailsLoading, clearDriverDetails } = useDriversSocket();
   const { openDialog } = useDialogStore()
 
   const position: [number, number] = [-12.0464, -77.0428]; // Centro del mapa (Lima, Perú)
@@ -78,6 +78,10 @@ const DashboardPage = () => {
           <DriverDetailCard data={driverDetails} loading={isDetailsLoading} />
         ),
       });
+    }
+
+    return () => {
+      clearDriverDetails()
     }
   }, [driverDetails, isDetailsLoading, openDialog]);
 

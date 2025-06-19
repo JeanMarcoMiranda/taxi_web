@@ -5,6 +5,7 @@ import {
   type ServicesFilteredPayload,
   type Service,
   type SignInErrorPayload,
+  type CancelServicePayload,
 } from '@/core/websocket/events';
 import { useSocketStore } from '@/core/websocket/store';
 import { useAuthStore } from '@/features/auth/store';
@@ -24,7 +25,7 @@ export const useServicesSocket = (): UseServicesSocketReturn => {
   const { send, readyState } = useSocketContext();
   const { token, logout } = useAuthStore();
   const { lastMessage } = useSocketStore();
-  const { setServices, setLoading, setError, services, isLoading, error, clearServices } =
+  const { setServices, setLoading, setError, services, isLoading, error, clearServices, isLoadingCancel, setLoadingCancel } =
     useServicesStore();
 
   // Fetch services vía WebSocket
@@ -49,8 +50,19 @@ export const useServicesSocket = (): UseServicesSocketReturn => {
   const cancelService = useCallback(
     (service: Service): void => {
       console.log(service)
+      if (readyState !== 1) {
+        setError('No se puede obtener servicios: WebSocket no está conectado');
+        return;
+      }
+      if (!token) {
+        setError('No se puede obtener servicios: Token no disponible');
+        return;
+      }
+      setLoadingCancel(true)
+      const payload: CancelServicePayload = { token, serviceId: service.id_service, userId: service.id_user }
+      send(WebSocketEvents.CANCELSERVICE, payload)
     },
-    [send, readyState, token, setLoading, setError]
+    [send, readyState, token, setLoadingCancel, setError]
   )
 
   // Manejar respuestas de servicios

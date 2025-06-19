@@ -10,12 +10,13 @@ const ActiveServicesTable = () => {
 
   useEffect(() => {
     fetchServices('active');
-  }, [fetchServices]);
+  }, [fetchServices, cancelService]);
 
   const handleCancelService = (service: Service) => {
     dialogHelpers.delete({
       title: "Cancel Service",
       description: "Are you sure you want to cancel this service?",
+      confirmText: "Yes, cancel service",
       onConfirm: () => cancelService(service)
     })
   }
