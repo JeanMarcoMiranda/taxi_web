@@ -14,7 +14,6 @@ import {
 } from "@/common/components/ui/sidebar"
 import { Link, useLocation } from "react-router-dom"
 import { Button } from "../ui/button"
-import { Badge } from "../ui/badge"
 import { useAuthStore } from "@/features/auth/store"
 import {
   GalleryVerticalEnd,
@@ -97,11 +96,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                             isActive ? "text-primary" : "text-muted-foreground"
                           )} />
                           <span className="flex-1 text-sm">{item.title}</span>
-                          {item.badge && (
-                            <Badge variant="secondary" className="h-5 px-2 text-xs">
-                              {item.badge}
-                            </Badge>
-                          )}
                         </Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
