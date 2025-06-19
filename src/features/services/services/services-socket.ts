@@ -16,9 +16,10 @@ export interface UseServicesSocketReturn {
   fetchServices: (filter: GetServicesByFilterPayload['filter']) => void;
   services: Service[] | null;
   isLoading: boolean;
+  isLoadingCancel: boolean;
   error: string | null;
   clearServices: () => void;
-  cancelService: (service: Service) => void;
+  cancelService: (serviceId: number, userId: number) => void;
 }
 
 export const useServicesSocket = (): UseServicesSocketReturn => {
@@ -48,8 +49,7 @@ export const useServicesSocket = (): UseServicesSocketReturn => {
   );
 
   const cancelService = useCallback(
-    (service: Service): void => {
-      console.log(service)
+    (serviceId: number, userId: number): void => {
       if (readyState !== 1) {
         setError('No se puede obtener servicios: WebSocket no está conectado');
         return;
@@ -59,7 +59,7 @@ export const useServicesSocket = (): UseServicesSocketReturn => {
         return;
       }
       setLoadingCancel(true)
-      const payload: CancelServicePayload = { token, serviceId: service.id_service, userId: service.id_user }
+      const payload: CancelServicePayload = { token, serviceId, userId }
       send(WebSocketEvents.CANCELSERVICE, payload)
     },
     [send, readyState, token, setLoadingCancel, setError]
@@ -92,10 +92,11 @@ export const useServicesSocket = (): UseServicesSocketReturn => {
   }, [lastMessage, setServices, setLoading, setError]);
 
   return {
-    fetchServices: fetchServices,
     services: services,
     isLoading,
+    isLoadingCancel,
     error,
+    fetchServices: fetchServices,
     clearServices,
     cancelService
   };

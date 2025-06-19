@@ -8,7 +8,9 @@ import DriverPopup from "@/features/dashboard/components/DriverPopup";
 import { useDriversSocket } from "@/features/dashboard/services/drivers-socket";
 import { useDialogStore } from "@/common/components/GlobalDialog/store";
 import { DriverDetailCard } from "@/features/dashboard/components/DriverDetailCard";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useServicesSocket } from "@/features/services/services/services-socket";
+import { dialogHelpers } from "@/common/components/GlobalDialog/GlobalDialog";
 
 // Corrige el problema del ícono del marcador en React Leaflet
 L.Icon.Default.mergeOptions({
@@ -40,6 +42,7 @@ const defaultIcon = new L.Icon({
 const DashboardPage = () => {
   const { open, close } = useGlobalSheet();
   const { drivers, isLoading, error, assignService, getDriverDetails, driverDetails, isDetailsLoading, clearDriverDetails } = useDriversSocket();
+  const { cancelService } = useServicesSocket()
   const { openDialog } = useDialogStore()
 
   const position: [number, number] = [-12.0464, -77.0428]; // Centro del mapa (Lima, Perú)
@@ -64,6 +67,16 @@ const DashboardPage = () => {
     getDriverDetails(driver.id);
   };
 
+  const handleCancelService = (serviceId: number, userId: number) => {
+    dialogHelpers.delete({
+      title: "Cancel Service",
+      description: "Are you sure you want to cancel this service?",
+      confirmText: "Yes, cancel service",
+      content: undefined,
+      onConfirm: () => cancelService(serviceId, userId)
+    })
+  }
+
   useEffect(() => {
     if (driverDetails) {
       openDialog({
@@ -75,7 +88,11 @@ const DashboardPage = () => {
           "Here we show the user and its card details also the data of the current service",
         onConfirm: () => console.log("Eliminado"),
         content: (
-          <DriverDetailCard data={driverDetails} loading={isDetailsLoading} />
+          <DriverDetailCard
+            data={driverDetails}
+            loading={isDetailsLoading}
+            onCancelService={handleCancelService}
+          />
         ),
       });
     }

@@ -134,6 +134,7 @@ export interface GetDriverDetailsSuccessPayload {
 }
 
 export interface DriverDetail {
+  id_user: number;
   id_service: number | null;
   taxi_number: string;
   make: string;

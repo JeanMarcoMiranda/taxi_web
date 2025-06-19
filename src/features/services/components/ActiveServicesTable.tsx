@@ -6,18 +6,18 @@ import type { Service } from '@/core/websocket'
 import { dialogHelpers } from '@/common/components/GlobalDialog/GlobalDialog'
 
 const ActiveServicesTable = () => {
-  const { fetchServices, cancelService, services, isLoading, error } = useServicesSocket()
+  const { fetchServices, cancelService, services, isLoading, error, isLoadingCancel } = useServicesSocket()
 
   useEffect(() => {
     fetchServices('active');
-  }, [fetchServices, cancelService]);
+  }, [fetchServices, isLoadingCancel]);
 
   const handleCancelService = (service: Service) => {
     dialogHelpers.delete({
       title: "Cancel Service",
       description: "Are you sure you want to cancel this service?",
       confirmText: "Yes, cancel service",
-      onConfirm: () => cancelService(service)
+      onConfirm: () => cancelService(service.id_service, service.id_user)
     })
   }
 

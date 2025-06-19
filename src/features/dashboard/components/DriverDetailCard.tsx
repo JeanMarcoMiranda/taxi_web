@@ -11,16 +11,22 @@ import {
   Clock,
   Activity,
   Hash,
-  Timer
+  Timer,
+  Check,
+  Copy,
+  X
 } from "lucide-react";
-import type { DriverDetailAndConnectionInfo } from "@/core/websocket";
+import type { DriverDetail, DriverDetailAndConnectionInfo } from "@/core/websocket";
+import { useState, type ReactNode } from "react";
+import { Button } from "@/common/components/ui/button";
 
 interface DriverDetailCardProps {
   data: DriverDetailAndConnectionInfo | null;
   loading: boolean;
+  onCancelService?: (serviceId: number, userId: number) => void;
 }
 
-export function DriverDetailCard({ data, loading }: DriverDetailCardProps) {
+export function DriverDetailCard({ data, loading, onCancelService }: DriverDetailCardProps) {
   if (loading) {
     return <LoadingSkeleton />;
   }
@@ -130,6 +136,16 @@ export function DriverDetailCard({ data, loading }: DriverDetailCardProps) {
               },
               { label: "ZIP", value: driverData?.client_pickup_zip },
             ].filter(item => item.value)}
+            serviceActions={
+              driverData?.id_service && hasActiveService ? (
+                <ServiceActions
+                  serviceId={driverData.id_service}
+                  userId={driverData.id_user}
+                  address={formatFullAddress(driverData)}
+                  onCancelService={onCancelService}
+                />
+              ) : undefined
+            }
           />
         )}
 
@@ -151,7 +167,8 @@ function InfoSection({
   title,
   icon,
   items,
-  accent = false
+  accent = false,
+  serviceActions
 }: {
   title: string;
   icon: React.ReactNode;
@@ -162,6 +179,7 @@ function InfoSection({
     icon?: React.ReactNode;
   }>;
   accent?: boolean;
+  serviceActions?: ReactNode
 }) {
   const validItems = items.filter(item => item.value && item.value !== '-');
 
@@ -190,6 +208,12 @@ function InfoSection({
           />
         ))}
       </div>
+
+      {serviceActions && (
+        <div className="pt-2 mt-3 border-t border-green-200">
+          {serviceActions}
+        </div>
+      )}
     </div>
   );
 }
@@ -283,6 +307,17 @@ function LoadingSkeleton() {
   );
 }
 
+function formatFullAddress(driverData: DriverDetail): string {
+  const parts = [
+    driverData.client_pickup_address,
+    driverData.client_pickup_city,
+    driverData.client_pickup_country,
+    driverData.client_pickup_zip
+  ].filter(Boolean);
+
+  return parts.join(', ');
+}
+
 function formatDate(dateString: string): string {
   try {
     return new Date(dateString).toLocaleDateString('es-ES', {
@@ -295,4 +330,85 @@ function formatDate(dateString: string): string {
   } catch {
     return dateString;
   }
+}
+
+function ServiceActions({
+  serviceId,
+  userId,
+  address,
+  onCancelService
+}: {
+  serviceId: number;
+  userId: number;
+  address: string;
+  onCancelService?: (serviceId: number, userId: number) => void;
+}) {
+  const [copied, setCopied] = useState(false);
+  const [canceling, setCanceling] = useState(false);
+
+  const handleCopyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(address);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (error) {
+      console.error('Error copying to clipboard:', error);
+    }
+  };
+
+  const handleCancelService = async () => {
+    if (!onCancelService) return;
+
+    setCanceling(true);
+    try {
+      const result = onCancelService(serviceId, userId);
+      // if (result instanceof Promise) {
+      //   await result;
+      // }
+    } catch (error) {
+      console.error('Error canceling service:', error);
+    } finally {
+      setCanceling(false);
+    }
+  };
+
+  return (
+    <div className="flex gap-2">
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={handleCopyAddress}
+        disabled={!address || copied}
+        className="flex-1 h-8 text-xs bg-white hover:bg-gray-50 border-green-200 text-green-700 hover:text-green-800 transition-all duration-200"
+      >
+        {copied ? (
+          <>
+            <Check className="h-3 w-3 mr-1.5" />
+            Copied!
+          </>
+        ) : (
+          <>
+            <Copy className="h-3 w-3 mr-1.5" />
+            Copy Address
+          </>
+        )}
+      </Button>
+
+      {onCancelService && (
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={handleCancelService}
+          disabled={canceling}
+          className="h-8 px-3 text-xs bg-red-50 hover:bg-red-100 border-red-200 text-red-700 hover:text-red-800 transition-all duration-200"
+        >
+          {canceling ? (
+            <Timer className="h-3 w-3 animate-spin" />
+          ) : (
+            <X className="h-3 w-3" />
+          )}
+        </Button>
+      )}
+    </div>
+  );
 }
