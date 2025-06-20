@@ -1,5 +1,5 @@
 import AppRoutes from './routes/AppRoutes'
-import { GlobalSheet } from './common/components/GlobalSheet/GlobalSheet';
+import { GlobalSheet } from './common/components/globalSheet/GlobalSheet';
 import { SocketProvider } from './core/websocket/SocketContext';
 import { GlobalDialog } from './common/components/GlobalDialog/GlobalDialog';
 
