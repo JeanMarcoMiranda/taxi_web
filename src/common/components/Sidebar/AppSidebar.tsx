@@ -60,7 +60,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <div className="flex aspect-square size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <GalleryVerticalEnd className="size-4" />
           </div>
-          <span className="font-semibold text-lg">Taxi Driver</span>
+          <span className="font-semibold text-lg">Urban Ride Premium</span>
         </div>
       </SidebarHeader>
 

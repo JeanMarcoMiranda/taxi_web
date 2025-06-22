@@ -45,7 +45,8 @@ const DashboardPage = () => {
   const { cancelService } = useServicesSocket()
   const { openDialog } = useDialogStore()
 
-  const position: [number, number] = [-12.0464, -77.0428]; // Centro del mapa (Lima, Perú)
+  //const position: [number, number] = [-12.0464, -77.0428]; // Centro del mapa (Lima, Perú)
+  const position: [number, number] = [-29.9045, -71.2489]; // Centro del mapa (La Serena, Chile)
 
   // Funciones para manejar los clics en los botones
   const handleAssignService = (driver: Driver) => {
@@ -119,7 +120,7 @@ const DashboardPage = () => {
       )}
       <MapContainer
         center={position}
-        zoom={6}
+        zoom={12}
         className="h-full w-full"
         aria-label="Interactive map of drivers"
       >

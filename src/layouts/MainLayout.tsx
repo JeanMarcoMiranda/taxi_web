@@ -32,7 +32,7 @@ export default function MainLayout() {
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem className="hidden md:block">
-                <BreadcrumbLink className="font-bold">Taxi Driver</BreadcrumbLink>
+                <BreadcrumbLink className="font-bold">Urban Ride Premium</BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator className="hidden md:block" />
 
