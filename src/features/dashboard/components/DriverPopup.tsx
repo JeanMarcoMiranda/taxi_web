@@ -1,13 +1,6 @@
 import { Badge } from "@/common/components/ui/badge";
 import { Button } from "@/common/components/ui/button";
-import {
-  Car,
-  Timer,
-  Hash,
-  UserPlus,
-  Eye,
-  Activity
-} from "lucide-react";
+import { Car, Timer, Hash, UserPlus, Eye, Activity } from "lucide-react";
 import type { Driver } from "@/core/websocket/events";
 
 interface DriverPopupProps {
@@ -17,8 +10,13 @@ interface DriverPopupProps {
 }
 
 // Componente dinámico para el Popup con tema claro
-const DriverPopup = ({ driver, onAssignService, onViewDetails }: DriverPopupProps) => {
-  const isOnline = driver.presence_status?.toLowerCase() === 'online';
+const DriverPopup = ({
+  driver,
+  onAssignService,
+  onViewDetails,
+}: DriverPopupProps) => {
+  const isOnline = driver.presence_status?.toLowerCase() === "online";
+  console.log("driver", driver);
 
   return (
     <div className="p-4 w-80 max-w-full bg-gradient-to-br from-white to-gray-50/50 border-0 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-200">
@@ -39,13 +37,17 @@ const DriverPopup = ({ driver, onAssignService, onViewDetails }: DriverPopupProp
         </div>
         <Badge
           variant={isOnline ? "default" : "secondary"}
-          className={`text-xs ${isOnline
-            ? 'bg-green-100 text-green-800 hover:bg-green-100'
-            : 'bg-gray-100 text-gray-700 hover:bg-gray-100'
-            }`}
+          className={`text-xs ${
+            isOnline
+              ? "bg-green-100 text-green-800 hover:bg-green-100"
+              : "bg-gray-100 text-gray-700 hover:bg-gray-100"
+          }`}
         >
-          <div className={`w-1.5 h-1.5 rounded-full mr-1.5 ${isOnline ? 'bg-green-500' : 'bg-gray-400'
-            }`} />
+          <div
+            className={`w-1.5 h-1.5 rounded-full mr-1.5 ${
+              isOnline ? "bg-green-500" : "bg-gray-400"
+            }`}
+          />
           {driver.presence_status}
         </Badge>
       </div>
@@ -72,7 +74,7 @@ const DriverPopup = ({ driver, onAssignService, onViewDetails }: DriverPopupProp
               </span>
             </div>
             <span className="font-medium text-sm text-gray-900">
-              10h
+              {driver?.totalConnectionTime ?? "0h"}
             </span>
           </div>
 
@@ -86,7 +88,7 @@ const DriverPopup = ({ driver, onAssignService, onViewDetails }: DriverPopupProp
               </span>
             </div>
             <span className="font-medium text-sm text-gray-900">
-              5
+              {driver?.totalServices ?? 0}
             </span>
           </div>
         </div>

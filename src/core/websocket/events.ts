@@ -208,4 +208,6 @@ export interface Driver {
   presence_status: 'online' | 'offline' | 'away';
   latitude: number;
   longitude: number;
+  totalServices: number;
+  totalConnectionTime: number;
 }
