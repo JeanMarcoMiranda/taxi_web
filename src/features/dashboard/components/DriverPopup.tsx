@@ -2,6 +2,7 @@ import { Badge } from "@/common/components/ui/badge";
 import { Button } from "@/common/components/ui/button";
 import { Car, Timer, Hash, UserPlus, Eye, Activity } from "lucide-react";
 import type { Driver } from "@/core/websocket/events";
+import PresenceStatusBadge from "./PresenceStatusBadge";
 
 interface DriverPopupProps {
   driver: Driver;
@@ -16,7 +17,6 @@ const DriverPopup = ({
   onViewDetails,
 }: DriverPopupProps) => {
   const isOnline = driver.presence_status?.toLowerCase() === "online";
-  console.log("driver", driver);
 
   return (
     <div className="p-4 w-80 max-w-full bg-gradient-to-br from-white to-gray-50/50 border-0 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-200">
@@ -35,21 +35,7 @@ const DriverPopup = ({
             </span>
           </div>
         </div>
-        <Badge
-          variant={isOnline ? "default" : "secondary"}
-          className={`text-xs ${
-            isOnline
-              ? "bg-green-100 text-green-800 hover:bg-green-100"
-              : "bg-gray-100 text-gray-700 hover:bg-gray-100"
-          }`}
-        >
-          <div
-            className={`w-1.5 h-1.5 rounded-full mr-1.5 ${
-              isOnline ? "bg-green-500" : "bg-gray-400"
-            }`}
-          />
-          {driver.presence_status}
-        </Badge>
+        <PresenceStatusBadge status={driver.presence_status} />
       </div>
 
       {/* Statistics Section */}

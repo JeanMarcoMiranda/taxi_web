@@ -39,6 +39,26 @@ const defaultIcon = new L.Icon({
   shadowSize: [41, 41],
 });
 
+const grayIcon = new L.Icon({
+  iconUrl:
+    "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-grey.png",
+  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
+
+const redIcon = new L.Icon({
+  iconUrl:
+    "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png",
+  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
+
 const DashboardPage = () => {
   const { open, close } = useGlobalSheet();
   const { drivers, isLoading, error, assignService, getDriverDetails, driverDetails, isDetailsLoading, clearDriverDetails } = useDriversSocket();
@@ -103,6 +123,19 @@ const DashboardPage = () => {
     }
   }, [driverDetails, isDetailsLoading, openDialog]);
 
+  const getDriverIcon = (status: string) => {
+    switch (status) {
+      case "online":
+        return greenIcon;
+      case "offline":
+        return grayIcon;
+      case "waiting":
+        return redIcon;
+      default:
+        return defaultIcon;
+    }
+  };
+
   return (
     <div
       className="relative h-full w-full overflow-hidden"
@@ -132,7 +165,7 @@ const DashboardPage = () => {
           <Marker
             key={driver.id}
             position={[driver.latitude, driver.longitude]}
-            icon={driver.presence_status === "online" ? greenIcon : defaultIcon}
+            icon={getDriverIcon(driver.presence_status)}
           >
             <Popup
               className="rounded-lg shadow-lg bg-gray-50 border-gray-200 text-gray-800"

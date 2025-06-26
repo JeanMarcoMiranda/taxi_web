@@ -17,6 +17,7 @@ import { useDriversStore } from '../store';
 import { useAuthStore } from '@/features/auth/store';
 import { ReadyState } from 'react-use-websocket';
 import { useSocketContext } from '@/core/websocket/SocketContext';
+import { set } from 'date-fns';
 
 export interface UseDriversSocketReturn {
   drivers: Driver[] | null;
@@ -89,6 +90,8 @@ export const useDriversSocket = (): UseDriversSocketReturn => {
         presence_status: 'online',
         latitude: 0,
         longitude: 0,
+        totalConnectionTime: 0,
+        totalServices: 0,
       };
 
       const driverExists = drivers?.some(driver => driver.id === userId);
@@ -97,6 +100,45 @@ export const useDriversSocket = (): UseDriversSocketReturn => {
         updateDriverPresenceStatus(userId, 'online');
       } else {
         addDriver(newDriver);
+      }
+      setLoading(false);
+    },
+
+    [WebSocketEvents.USER_TO_PICK_UP]: (payload: UserOnlinePayload) => {
+      const { userId } = payload;
+      setLoading(true);
+      setError(null);
+
+      if (drivers && drivers.some((driver) => driver.id === userId)) {
+        updateDriverPresenceStatus(userId, 'to_pick_up');
+      } else {
+        setError(`No se encontró conductor con userId ${userId} para actualizar estado`);
+      }
+      setLoading(false);
+    },
+
+    [WebSocketEvents.USER_WAITING]: (payload: UserOnlinePayload) => {
+      const { userId } = payload;
+      setLoading(true);
+      setError(null);
+
+      if (drivers && drivers.some((driver) => driver.id === userId)) {
+        updateDriverPresenceStatus(userId, 'waiting');
+      } else {
+        setError(`No se encontró conductor con userId ${userId} para actualizar estado`);
+      }
+      setLoading(false);
+    },
+
+    [WebSocketEvents.USER_TO_DROP_OFF]: (payload: UserOnlinePayload) => {
+      const { userId } = payload;
+      setLoading(true);
+      setError(null);
+
+      if (drivers && drivers.some((driver) => driver.id === userId)) {
+        updateDriverPresenceStatus(userId, 'to_drop_off');
+      } else {
+        setError(`No se encontró conductor con userId ${userId} para actualizar estado`);
       }
       setLoading(false);
     },

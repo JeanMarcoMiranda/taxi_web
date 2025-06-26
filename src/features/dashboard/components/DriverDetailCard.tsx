@@ -19,6 +19,7 @@ import {
 import type { DriverDetail, DriverDetailAndConnectionInfo } from "@/core/websocket";
 import { useState, type ReactNode } from "react";
 import { Button } from "@/common/components/ui/button";
+import PresenceStatusBadge from "./PresenceStatusBadge";
 
 interface DriverDetailCardProps {
   data: DriverDetailAndConnectionInfo | null;
@@ -246,26 +247,6 @@ function LabelValue({
         {badge && <Badge variant="secondary" className="text-xs">{badge}</Badge>}
       </div>
     </div>
-  );
-}
-
-function PresenceStatusBadge({ status }: { status?: string }) {
-  if (!status) return null;
-
-  const isOnline = status.toLowerCase() === 'online';
-
-  return (
-    <Badge
-      variant={isOnline ? "default" : "secondary"}
-      className={`text-xs ${isOnline
-        ? 'bg-green-100 text-green-800 hover:bg-green-100'
-        : 'bg-gray-100 text-gray-700 hover:bg-gray-100'
-        }`}
-    >
-      <div className={`w-1.5 h-1.5 rounded-full mr-1.5 ${isOnline ? 'bg-green-500' : 'bg-gray-400'
-        }`} />
-      {status}
-    </Badge>
   );
 }
 

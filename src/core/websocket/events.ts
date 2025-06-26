@@ -18,6 +18,9 @@ export const WebSocketEvents = {
   GETCONNECTEDDRIVERS_SUCCESS: 'get_connected_drivers',
   USER_ONLINE: 'admin.event.online',
   USER_UPDATE_LOCATION: 'admin.event.updateLocation',
+  USER_TO_PICK_UP: 'admin.event.toPickUp',
+  USER_WAITING: 'admin.event.waiting',
+  USER_TO_DROP_OFF: 'admin.event.toDropOff',
   CANCEL_SERVICE_SUCCESS: 'cancel_service',
   ADMIN_EVENT_ONLINE: 'admin.event.online',
   ADMIN_EVENT_OFFLINE: 'admin.event.offline',
@@ -205,7 +208,7 @@ export interface Driver {
   plate: string
   driver_name: string
   driver_lastname: string
-  presence_status: 'online' | 'offline' | 'away';
+  presence_status: 'online' | 'offline' | 'to_pick_up' | 'waiting' | 'to_drop_off';
   latitude: number;
   longitude: number;
   totalServices: number;

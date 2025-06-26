@@ -21,7 +21,7 @@ interface DriversState {
   setLoading: (isLoading: boolean) => void;
   setError: (error: string | null) => void;
   clearDrivers: () => void;
-  updateDriverPresenceStatus: (userId: number, status: 'online' | 'offline') => void;
+  updateDriverPresenceStatus: (userId: number, status: 'online' | 'offline' | 'to_pick_up' | 'waiting' | 'to_drop_off') => void;
 }
 
 export const useDriversStore = create<DriversState>()((set) => ({
@@ -53,7 +53,7 @@ export const useDriversStore = create<DriversState>()((set) => ({
   setLoading: (isLoading) => set({ isLoading }),
   setError: (error) => set({ error }),
   clearDrivers: () => set({ drivers: null, error: null }),
-  updateDriverPresenceStatus: (userId: number, status: "online" | "offline") =>
+  updateDriverPresenceStatus: (userId: number, status: "online" | "offline" | "to_pick_up" | "waiting" | "to_drop_off") =>
     set((state) => ({
       drivers: state.drivers
         ? state.drivers.map((driver) =>

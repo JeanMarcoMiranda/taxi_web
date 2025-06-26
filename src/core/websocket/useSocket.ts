@@ -218,6 +218,33 @@ export const useSocket = (): UseSocketReturn => {
             setLastMessage(mappedMessage);
             setLoading(false);
           }
+          if (parsedMessage.action === WebSocketEvents.USER_TO_PICK_UP) {
+            const userToPickUpPayload = parsedMessage.payload as UserOnlinePayload;
+            const mappedMessage: WebSocketMessage = {
+              action: WebSocketEvents.USER_TO_PICK_UP,
+              payload: userToPickUpPayload,
+            };
+            setLastMessage(mappedMessage);
+            setLoading(false);
+          }
+          if (parsedMessage.action === WebSocketEvents.USER_WAITING) {
+            const userWaitingPayload = parsedMessage.payload as UserOnlinePayload;
+            const mappedMessage: WebSocketMessage = {
+              action: WebSocketEvents.USER_WAITING,
+              payload: userWaitingPayload,
+            };
+            setLastMessage(mappedMessage);
+            setLoading(false);
+          }
+          if (parsedMessage.action === WebSocketEvents.USER_TO_DROP_OFF) {
+            const userToDropOffPayload = parsedMessage.payload as UserOnlinePayload;
+            const mappedMessage: WebSocketMessage = {
+              action: WebSocketEvents.USER_TO_DROP_OFF,
+              payload: userToDropOffPayload,
+            };
+            setLastMessage(mappedMessage);
+            setLoading(false);
+          }
         }
         else if ('error' in parsedMessage && parsedMessage.status === 401) {
           const errorPayload = parsedMessage as SignInErrorPayload;
