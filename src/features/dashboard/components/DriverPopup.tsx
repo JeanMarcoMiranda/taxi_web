@@ -10,6 +10,13 @@ interface DriverPopupProps {
   onViewDetails: (driver: any) => void;
 }
 
+const statusLabels: Record<string, string> = {
+  offline: "offline",
+  online: "online",
+  to_pick_up: "to pick up",
+  to_drop_off: "to drop off",
+  waiting: "waiting",
+};
 // Componente dinámico para el Popup con tema claro
 const DriverPopup = ({
   driver,
@@ -17,6 +24,7 @@ const DriverPopup = ({
   onViewDetails,
 }: DriverPopupProps) => {
   const isOnline = driver.presence_status?.toLowerCase() === "online";
+  const driverStatusLabel = statusLabels[driver.presence_status] ?? "unknown";
 
   return (
     <div className="p-4 w-80 max-w-full bg-gradient-to-br from-white to-gray-50/50 border-0 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-200">
@@ -35,7 +43,7 @@ const DriverPopup = ({
             </span>
           </div>
         </div>
-        <PresenceStatusBadge status={driver.presence_status} />
+        <PresenceStatusBadge status={driverStatusLabel} />
       </div>
 
       {/* Statistics Section */}
